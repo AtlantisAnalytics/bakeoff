@@ -1,0 +1,641 @@
+{
+  "bundle_format": "m2",
+  "run_id": "20261128T130907Z-mellum2-1-12b-a2-5b-instruct-gguf-20cd561a",
+  "started_at": "2026-11-28T13:09:07Z",
+  "ended_at": "2026-11-28T13:39:07Z",
+  "status": "complete",
+  "status_reason": null,
+  "config": {
+    "endpoint": {
+      "model": "i219-mellum2-1-12b-a2-5b-instruct-gguf",
+      "timeout_s": 600.0
+    },
+    "model": {
+      "label": "Mellum2.1 12B A2.5B Instruct GGUF",
+      "weights": "hf:bartowski/Mellum2.1-12B-A2.5B-Instruct-GGUF@cb1e1bfdce9d7d92d2604f6fd639004d10c84419",
+      "weights_file": "Mellum2.1-12B-A2.5B-Instruct-Q4_K_M.gguf",
+      "quant": "Q4_K_M",
+      "runtime": "llamacpp",
+      "runtime_version": "llama.cpp b11960",
+      "envelope": "Apple M4 Max 36 GB unified (GPU limit raised to 32 GB)",
+      "parallel": ""
+    },
+    "quality": {
+      "suites": [
+        "general",
+        "format",
+        "structured",
+        "grounding",
+        "longctx"
+      ],
+      "private_suites": []
+    },
+    "speed": {
+      "concurrency": [
+        1,
+        4
+      ],
+      "repeats": 5,
+      "warmup": 1
+    },
+    "fit": {
+      "steps": [
+        4096,
+        8192,
+        16384,
+        32768,
+        65536,
+        131072
+      ],
+      "max_context": 0
+    }
+  },
+  "env": {
+    "host": {
+      "os": {
+        "value": "macOS",
+        "source": "measured"
+      },
+      "os_version": {
+        "value": "26.7.3",
+        "source": "measured"
+      },
+      "cpu": {
+        "value": "Apple M4 Max",
+        "source": "measured"
+      },
+      "cpu_cores": {
+        "value": 14,
+        "source": "measured"
+      },
+      "ram_bytes": {
+        "value": 38654705664,
+        "source": "measured"
+      },
+      "power_state": {
+        "power_source": {
+          "value": "AC Power",
+          "source": "measured"
+        },
+        "low_power_mode": {
+          "value": false,
+          "source": "measured"
+        },
+        "thermal_warning": {
+          "value": 0,
+          "source": "measured"
+        },
+        "gpu_wired_limit_mb": {
+          "value": 32768,
+          "source": "measured"
+        }
+      },
+      "thermal_warning_end": {
+        "value": 0,
+        "source": "measured"
+      }
+    },
+    "gpus": [
+      {
+        "name": {
+          "value": "Apple M4 Max",
+          "source": "measured"
+        },
+        "unified_memory_bytes": {
+          "value": 38654705664,
+          "source": "measured"
+        }
+      }
+    ],
+    "gpu_links": [],
+    "runtime": {
+      "name": {
+        "value": "llamacpp",
+        "source": "operator"
+      },
+      "version": {
+        "value": "b11960-8642541b2",
+        "source": "reported"
+      },
+      "served_model": {
+        "value": "i219-mellum2-1-12b-a2-5b-instruct-gguf",
+        "source": "reported"
+      }
+    },
+    "model": {
+      "label": {
+        "value": "Mellum2.1 12B A2.5B Instruct GGUF",
+        "source": "operator"
+      },
+      "weights": {
+        "value": "hf:bartowski/Mellum2.1-12B-A2.5B-Instruct-GGUF@cb1e1bfdce9d7d92d2604f6fd639004d10c84419",
+        "source": "operator"
+      },
+      "weights_file": {
+        "value": "Mellum2.1-12B-A2.5B-Instruct-Q4_K_M.gguf",
+        "source": "operator"
+      },
+      "quant": {
+        "value": "Q4_K_M",
+        "source": "operator"
+      },
+      "envelope": {
+        "value": "Apple M4 Max 36 GB unified (GPU limit raised to 32 GB)",
+        "source": "operator"
+      },
+      "parallel": {
+        "value": null,
+        "source": "not_captured"
+      }
+    },
+    "harness": {
+      "version": {
+        "value": "0.1.0",
+        "source": "measured"
+      },
+      "git_commit": {
+        "value": "62393bccc252e4729254ee4dde0ece100ff5e5ce",
+        "source": "reported"
+      },
+      "git_dirty": {
+        "value": false,
+        "source": "reported"
+      },
+      "python": {
+        "value": "3.12.4",
+        "source": "measured"
+      }
+    }
+  },
+  "suites": [
+    {
+      "key": "format/exact-reply",
+      "version": 2,
+      "split": "public",
+      "hash": "6c24304f5a30db56e9bb058c7a65efef434e8de3adfbd295ddf54b4a7321418b"
+    },
+    {
+      "key": "general/gsm8k",
+      "version": 1,
+      "split": "public",
+      "hash": "d4ec1bc3a8d9e923b4ea9c5c93d38408dacea29ef122ec9a282e0c580e73d2cf"
+    },
+    {
+      "key": "general/ifeval",
+      "version": 1,
+      "split": "public",
+      "hash": "12bd8b43e444548de4682745d6bd30d6ee9625a7bbe0c0930620a6b08d9ca7d5"
+    },
+    {
+      "key": "general/open-ended",
+      "version": 1,
+      "split": "public",
+      "hash": "bd3b526afc44cef56caf574f6e5f2267e4f266448a7f1338535274146f628d62"
+    },
+    {
+      "key": "grounding/context-only",
+      "version": 2,
+      "split": "public",
+      "hash": "391f19a5c5e85e1937355ffba0cb3aff2292fcd8dd46ea6fac5d7f807c844e68"
+    },
+    {
+      "key": "longctx/needle",
+      "version": 2,
+      "split": "public",
+      "hash": "088d1c665dd04cc80bd77e4863ebc97cdc33a326ad8fd4aae8c3e39a20614ea7"
+    },
+    {
+      "key": "structured/json",
+      "version": 2,
+      "split": "public",
+      "hash": "77d499ef0fa8d7b8b903d3afb89f429a9a6060b94ed15128c1f1c7ee41f23bcd"
+    }
+  ],
+  "quality": {
+    "suites": [
+      {
+        "key": "format/exact-reply",
+        "track": "format",
+        "name": "exact-reply",
+        "version": 2,
+        "split": "public",
+        "hash": "6c24304f5a30db56e9bb058c7a65efef434e8de3adfbd295ddf54b4a7321418b",
+        "n": 30,
+        "items_total": 30,
+        "passed": 21,
+        "errors": 0,
+        "truncated": 0,
+        "accuracy": 0.7,
+        "ci95": [
+          0.5212387898833981,
+          0.8333543735604105
+        ]
+      },
+      {
+        "key": "general/gsm8k",
+        "track": "general",
+        "name": "gsm8k",
+        "version": 1,
+        "split": "public",
+        "hash": "d4ec1bc3a8d9e923b4ea9c5c93d38408dacea29ef122ec9a282e0c580e73d2cf",
+        "n": 100,
+        "items_total": 100,
+        "passed": 96,
+        "errors": 0,
+        "truncated": 0,
+        "accuracy": 0.96,
+        "ci95": [
+          0.9016278276739262,
+          0.984336949448152
+        ]
+      },
+      {
+        "key": "general/ifeval",
+        "track": "general",
+        "name": "ifeval",
+        "version": 1,
+        "split": "public",
+        "hash": "12bd8b43e444548de4682745d6bd30d6ee9625a7bbe0c0930620a6b08d9ca7d5",
+        "n": 100,
+        "items_total": 100,
+        "passed": 86,
+        "errors": 0,
+        "truncated": 3,
+        "accuracy": 0.86,
+        "ci95": [
+          0.7786263961619276,
+          0.914737342455351
+        ]
+      },
+      {
+        "key": "general/open-ended",
+        "track": "general",
+        "name": "open-ended",
+        "version": 1,
+        "split": "public",
+        "hash": "bd3b526afc44cef56caf574f6e5f2267e4f266448a7f1338535274146f628d62",
+        "n": 20,
+        "items_total": 20,
+        "passed": null,
+        "errors": 0,
+        "truncated": 0,
+        "accuracy": null,
+        "ci95": null
+      },
+      {
+        "key": "grounding/context-only",
+        "track": "grounding",
+        "name": "context-only",
+        "version": 2,
+        "split": "public",
+        "hash": "391f19a5c5e85e1937355ffba0cb3aff2292fcd8dd46ea6fac5d7f807c844e68",
+        "n": 40,
+        "items_total": 40,
+        "passed": 36,
+        "errors": 0,
+        "truncated": 0,
+        "accuracy": 0.9,
+        "ci95": [
+          0.7694792561952611,
+          0.9604211124044252
+        ]
+      },
+      {
+        "key": "longctx/needle",
+        "track": "longctx",
+        "name": "needle",
+        "version": 2,
+        "split": "public",
+        "hash": "088d1c665dd04cc80bd77e4863ebc97cdc33a326ad8fd4aae8c3e39a20614ea7",
+        "n": 27,
+        "items_total": 27,
+        "passed": 16,
+        "errors": 0,
+        "truncated": 0,
+        "accuracy": 0.5925925925925926,
+        "ci95": [
+          0.4072638305536409,
+          0.7548548662714265
+        ]
+      },
+      {
+        "key": "structured/json",
+        "track": "structured",
+        "name": "json",
+        "version": 2,
+        "split": "public",
+        "hash": "77d499ef0fa8d7b8b903d3afb89f429a9a6060b94ed15128c1f1c7ee41f23bcd",
+        "n": 30,
+        "items_total": 30,
+        "passed": 29,
+        "errors": 0,
+        "truncated": 0,
+        "accuracy": 0.9666666666666667,
+        "ci95": [
+          0.8332924860304112,
+          0.9940915620051425
+        ],
+        "extractable_accuracy": 0.9666666666666667,
+        "extractable_ci95": [
+          0.8332924860304112,
+          0.9940915620051425
+        ]
+      }
+    ],
+    "tracks": {
+      "format": 0.7,
+      "general": 0.9099999999999999,
+      "grounding": 0.9,
+      "longctx": 0.5925925925925926,
+      "structured": 0.9666666666666667
+    },
+    "context_tokens": 131072
+  },
+  "speed": {
+    "short@1": {
+      "ttft_s": {
+        "median": 0.17385024996474385,
+        "min": 0.1702314579160884,
+        "max": 0.17498129198793322,
+        "n": 5
+      },
+      "prefill_tps": {
+        "median": 897.2859258106196,
+        "min": 862.8115290626238,
+        "max": 910.5250104619536,
+        "n": 5
+      },
+      "decode_tps": {
+        "median": 98.1730666052481,
+        "min": 97.11397884878924,
+        "max": 99.62853048924052,
+        "n": 5
+      },
+      "aggregate_tps": {
+        "median": 92.37822232833152,
+        "min": 91.4037006449125,
+        "max": 93.65768997578907,
+        "n": 5
+      },
+      "cached_tokens": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "usage_source": "reported",
+      "ignore_eos": true
+    },
+    "short@4": {
+      "ttft_s": {
+        "median": 0.5389069375232793,
+        "min": 0.5255123750539497,
+        "max": 0.5429212080780417,
+        "n": 20
+      },
+      "prefill_tps": {
+        "median": 285.9081855788356,
+        "min": 282.0693217856847,
+        "max": 293.5413329490375,
+        "n": 20
+      },
+      "decode_tps": {
+        "median": 43.61879096722233,
+        "min": 42.9063249859089,
+        "max": 44.06041235462993,
+        "n": 20
+      },
+      "aggregate_tps": {
+        "median": 160.2898324173834,
+        "min": 157.91661717198974,
+        "max": 162.07262609826557,
+        "n": 5
+      },
+      "cached_tokens": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 20
+      },
+      "usage_source": "reported",
+      "ignore_eos": true
+    },
+    "long@1": {
+      "ttft_s": {
+        "median": 1.8290717910276726,
+        "min": 1.7977552500087768,
+        "max": 1.905185000039637,
+        "n": 5
+      },
+      "prefill_tps": {
+        "median": 1261.2954895027938,
+        "min": 1208.2816104221413,
+        "max": 1292.166995473193,
+        "n": 5
+      },
+      "decode_tps": {
+        "median": 104.19730940266378,
+        "min": 102.33069186588868,
+        "max": 104.39610815728805,
+        "n": 5
+      },
+      "aggregate_tps": {
+        "median": 59.44452342821213,
+        "min": 58.81724381878219,
+        "max": 60.3166008968496,
+        "n": 5
+      },
+      "cached_tokens": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "usage_source": "reported",
+      "ignore_eos": true
+    },
+    "long@4": {
+      "ttft_s": {
+        "median": 5.711269146064296,
+        "min": 4.019295749953017,
+        "max": 6.112611207994632,
+        "n": 20
+      },
+      "prefill_tps": {
+        "median": 406.40189503603847,
+        "min": 375.78048428726714,
+        "max": 574.062332959536,
+        "n": 20
+      },
+      "decode_tps": {
+        "median": 40.01789273488916,
+        "min": 31.602366385104407,
+        "max": 42.58269500472001,
+        "n": 20
+      },
+      "aggregate_tps": {
+        "median": 84.38900426479634,
+        "min": 84.06303664686654,
+        "max": 84.91503069000893,
+        "n": 5
+      },
+      "cached_tokens": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 20
+      },
+      "usage_source": "reported",
+      "ignore_eos": true
+    }
+  },
+  "fit": {
+    "max_context_passed": 131072,
+    "server_context": 131072,
+    "server_context_probe": "pre_fit",
+    "limit_source": "reported",
+    "truncation_check": "measured",
+    "incomplete": false,
+    "steps": {
+      "4096": {
+        "status": "skipped",
+        "reason": "step too small for the prompt overhead"
+      },
+      "8192": {
+        "status": "pass",
+        "kv_fraction": null
+      },
+      "16384": {
+        "status": "pass",
+        "kv_fraction": null
+      },
+      "32768": {
+        "status": "pass",
+        "kv_fraction": null
+      },
+      "65536": {
+        "status": "pass",
+        "kv_fraction": null
+      },
+      "131072": {
+        "status": "pass",
+        "kv_fraction": null
+      }
+    },
+    "kv": {
+      "capacity_tokens": {
+        "value": null,
+        "source": "not_captured"
+      },
+      "block_size": {
+        "value": null,
+        "source": "not_captured"
+      },
+      "cache_dtype": {
+        "value": null,
+        "source": "not_captured"
+      }
+    }
+  },
+  "memory": {
+    "platform": {
+      "value": "darwin",
+      "source": "measured"
+    },
+    "baseline": {
+      "value": {
+        "mem_used_bytes": 17725407232,
+        "power_w_mean": 0.038655,
+        "mem_over_baseline_bytes": 11249156096
+      },
+      "source": "measured"
+    },
+    "peaks": {
+      "value": {
+        "baseline": {
+          "mem_used_bytes": 17725407232,
+          "power_w_mean": 0.038655,
+          "mem_over_baseline_bytes": 11249156096
+        },
+        "quality": {
+          "mem_used_bytes": 23326081024,
+          "power_w_mean": 28.108344107622376,
+          "mem_over_baseline_bytes": 16849829888
+        },
+        "speed": {
+          "mem_used_bytes": 24161533952,
+          "power_w_mean": 23.639924414715722,
+          "mem_over_baseline_bytes": 17685282816
+        },
+        "fit:calibrate": {
+          "mem_used_bytes": 24339693568,
+          "power_w_mean": 26.65836,
+          "mem_over_baseline_bytes": 17863442432
+        },
+        "fit:8192": {
+          "mem_used_bytes": 24364761088,
+          "power_w_mean": 30.806615384615384,
+          "mem_over_baseline_bytes": 17888509952
+        },
+        "fit:16384": {
+          "mem_used_bytes": 24429527040,
+          "power_w_mean": 30.475940384615384,
+          "mem_over_baseline_bytes": 17953275904
+        },
+        "fit:32768": {
+          "mem_used_bytes": 24232820736,
+          "power_w_mean": 28.629728,
+          "mem_over_baseline_bytes": 17756569600
+        },
+        "fit:65536": {
+          "mem_used_bytes": 24439521280,
+          "power_w_mean": 26.834085227272727,
+          "mem_over_baseline_bytes": 17963270144
+        },
+        "fit:131072": {
+          "mem_used_bytes": 25267044352,
+          "power_w_mean": 26.923079854545453,
+          "mem_over_baseline_bytes": 18790793216
+        }
+      },
+      "source": "measured"
+    },
+    "runtime_reported": {
+      "size_vram": {
+        "value": null,
+        "source": "not_captured"
+      }
+    },
+    "mem_baseline_bytes": {
+      "value": 6476251136,
+      "source": "measured (system-wide)"
+    },
+    "mem_over_baseline_bytes": {
+      "value": {
+        "baseline": 11249156096,
+        "quality": 16849829888,
+        "speed": 17685282816,
+        "fit:calibrate": 17863442432,
+        "fit:8192": 17888509952,
+        "fit:16384": 17953275904,
+        "fit:32768": 17756569600,
+        "fit:65536": 17963270144,
+        "fit:131072": 18790793216
+      },
+      "source": "measured (system-wide)"
+    }
+  },
+  "files": {
+    "quality/format.exact-reply.jsonl": "6f47f10739cab06190f0fa19cfeec03945dbbbd53cb2a96e1a2ec5233afa665a",
+    "quality/general.gsm8k.jsonl": "eb3ad4b133e25636ef0e41bc126420960306ca82dbad450e6d297cd1b68fe3d7",
+    "quality/general.ifeval.jsonl": "13860486251a2932642fef01d023a1d723a50ca754d253aa2241548c8ae0e541",
+    "quality/general.open-ended.jsonl": "08f469265fc17520702cb717045469fdf94843de3243260daf72bc0aa473699f",
+    "quality/grounding.context-only.jsonl": "551ee0aa9039858ea7e167bee6bbcca3f534a3768db511e082c8a8ba804120fd",
+    "quality/longctx.needle.jsonl": "0415e6c548087d33fb0ca43ee7ff19926c61c6cb303b8f29f71bad6f39e88798",
+    "quality/structured.json.jsonl": "0a8f6cd7d771f1e18b56d6501cfdd0d31915c3efcab9be0f9709906182727550",
+    "speed.jsonl": "a0cae8e9e6b836a477c47ca0a8712caf74f6727ef1db51a32bf16bd78c7705d3",
+    "fit.jsonl": "40363224fa3c121d7a6881c0791a94bc0e54a111a9d39010be912e1b4a48b64c",
+    "samples.jsonl": "34ebef2b8ba3920767dff079de4bc7306944b126809f0c507454f25a272a4ae1"
+  },
+  "bundle_sha256": "77f88ebafa2913b7245cc102e8bed038f81028c0617f05cc573f1e72b4d83f59"
+}
