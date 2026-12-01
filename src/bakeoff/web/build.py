@@ -13,8 +13,10 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from xml.sax.saxutils import escape, quoteattr
 
+from bakeoff.ledger import load_layout
 from bakeoff.publish import week_docs
-from bakeoff.web.pages import archive_page, holding_page, week_page, wrap_static
+from bakeoff.store import PUBLIC_URL
+from bakeoff.web.pages import archive_page, holding_page, run_files_page, week_page, wrap_static
 from bakeoff.web.topology import topology_page
 from bakeoff.week import load_week_schema
 from bakeoff.weekcfg import SiteConfig, load_site
@@ -135,6 +137,31 @@ def _static_page(root: Path, name: str, title: str, site: SiteConfig) -> bytes:
     return wrap_static(fragment, title, site, f"/{name}/").encode("utf-8")
 
 
+def _split_run_pages(root: Path, docs: list[dict], site) -> dict[str, bytes]:
+    """For weeks whose layout keeps only some files in git, one files page per run, linked from
+    the week page instead of the repository folder (which no longer holds every file). The week
+    docs are annotated in memory only; the API serves week.json as published."""
+    if not docs:
+        return {}
+    layout = load_layout(root)
+    pages: dict[str, bytes] = {}
+    for d in docs:
+        week = d["week"]
+        kept = layout.kept(week, "run")
+        if kept is None:
+            continue
+        for tier in d.get("tiers", []):
+            for run in tier.get("runs", []):
+                meta = json.loads((root / run["bundle_path"] / "bundle.json").read_text("utf-8"))
+                listed = meta.get("files") if isinstance(meta.get("files"), dict) else {}
+                path = f"/weeks/{week}/runs/{run['run_id']}/"
+                run["files_page"] = path
+                pages[path.strip("/") + "/index.html"] = run_files_page(
+                    week, run, listed, kept, PUBLIC_URL, site
+                ).encode("utf-8")
+    return pages
+
+
 def render_site(root: Path, *, launched: bool | None = None) -> dict[str, bytes]:
     root = Path(root)
     site = load_site(root / "site.toml")
@@ -142,6 +169,7 @@ def render_site(root: Path, *, launched: bool | None = None) -> dict[str, bytes]
         site = dataclasses.replace(site, launched=launched)
     files: dict[str, bytes] = {}
     docs = week_docs(root) if site.launched else []
+    run_pages = _split_run_pages(root, docs, site)  # also points those runs' links at the pages
     note_path = root / "site_src" / "home-note.html"
     note = note_path.read_text(encoding="utf-8") if note_path.is_file() else ""
     files["index.html"] = (
@@ -177,6 +205,7 @@ def render_site(root: Path, *, launched: bool | None = None) -> dict[str, bytes]
         week = d["week"]
         files[f"weeks/{week}/index.html"] = week_page(d, site).encode("utf-8")
         files[f"api/v1/weeks/{week}.json"] = (root / "results" / week / "week.json").read_bytes()
+    files.update(run_pages)
     if docs:
         files["api/v1/latest.json"] = files[f"api/v1/weeks/{docs[-1]['week']}.json"]
     files["api/v1/weeks/index.json"] = _json(api_index)

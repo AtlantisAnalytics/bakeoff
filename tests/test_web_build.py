@@ -344,3 +344,20 @@ def test_blank_home_note_adds_nothing(two_weeks):
     (two_weeks / "site_src" / "home-note.html").write_text("\n  \n", encoding="utf-8")
     files = render_site(two_weeks)
     assert files["index.html"] == files[f"weeks/{W2}/index.html"]
+
+
+def test_split_week_runs_get_a_files_page_linking_repo_and_store():
+    files = render_site(REPO)
+    pages = sorted(
+        k for k in files if k.startswith("weeks/2026-11-30/runs/") and k.endswith("/index.html")
+    )
+    assert pages
+    week = files["weeks/2026-11-30/index.html"].decode("utf-8")
+    assert 'href="/weeks/2026-11-30/runs/' in week
+    page = files[pages[0]].decode("utf-8")
+    assert_balanced(page)
+    assert "https://data.bakeoff.si/sha256/" in page  # answers and samples: the store
+    assert "/blob/main/results/2026-11-30/runs/" in page  # bundle.json, speed, fit: the repo
+    older = files["weeks/2026-11-23/index.html"].decode("utf-8")  # every file still in git
+    assert "/tree/main/results/2026-11-23/runs/" in older
+    assert "/weeks/2026-11-23/runs/" not in older
