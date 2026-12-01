@@ -11,11 +11,13 @@ separate exploration: see <a href="/topology/">multi-GPU topology</a>.</p>
 
 <h2>Engines</h2>
 <p>A model runs on the inference engine its format needs: vLLM for safetensors weights, ExLlamaV3
-(served by TabbyAPI) for EXL3 quantizations. Models on different engines compete for the same pick.
-Every result names its engine, and its bundle records the engine's version. Every engine keeps its KV
-cache unquantized, at 16-bit precision (vLLM at the model's own FP16 or BF16, ExLlamaV3 at FP16), so
-differences come from the model and its quantization, not cache settings. We run only pinned
-upstream engine releases.</p>
+(served by TabbyAPI) for EXL3 quantizations, and llama.cpp's <code>llama-server</code> for GGUF files
+on the Apple Silicon tier, with every layer on the GPU. Models on different engines compete for the
+same pick. Every result names its engine, and its bundle records the engine's version. Every engine
+keeps its KV cache unquantized, at 16-bit precision (vLLM at the model's own FP16 or BF16, ExLlamaV3
+at FP16, llama.cpp at its default F16), so differences come from the model and its quantization, not
+cache settings. We run only pinned upstream engine releases; for llama.cpp, the build that a stable
+release points to.</p>
 
 <h2>Rules v1</h2>
 <p>Each run is assessed separately for every track it has scores in.</p>
