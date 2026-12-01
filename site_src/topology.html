@@ -1,7 +1,8 @@
 <h1 class="title">Multi-GPU topology</h1>
 <p>Can two, three or four cheap 12&nbsp;GB cards stand in for one big one? In November 2026 we ran
 four models on one machine with three RTX&nbsp;3060s, later four, split several ways, and measured
-speed and usable context. This is an exploration, not a tier: these runs are not part of any week, and they never
+speed and usable context. With four cards we also ran a fifth, a 120B model that no single card we
+test can hold. This is an exploration, not a tier: these runs are not part of any week, and they never
 change a pick or a verdict. Every number below is read from the raw bundles, which are published
 like every other result.</p>
 
@@ -14,6 +15,9 @@ like every other result.</p>
   <li><strong>A third card adds little; a fourth adds a lot.</strong> Tensor parallelism over three
     cards was 8% faster than over two. Over four it was 34% faster than over two, and the 27B model
     decoded at 92% of a 3090&nbsp;Ti's speed, for 7% more power.</li>
+  <li><strong>Four 3060s run a 120B model.</strong> NVIDIA&#x27;s Nemotron 3.5 Super 120B-A12B, at
+    2.23 bits per weight over all four cards, decoded at 51&nbsp;tokens/s and passed the fit test at
+    128K. It ran the weekly quality suites too; see the 48&nbsp;GB preview below.</li>
   <li><strong>On the 8B model, four 3060s beat the 3090&nbsp;Ti:</strong> 16% faster decode and 3%
     more four-stream throughput, for 24% more power.</li>
   <li><strong>How the model is split matters more than how many cards there are.</strong> Splitting
@@ -93,6 +97,28 @@ small gain wasn't the socket hop.</p>
 4,694 tokens/s, against 9,021 on the 3090&nbsp;Ti, about half.</p>
 <!-- runs: gemma-12b -->
 
+<h2>48 GB preview: Nemotron 3.5 Super 120B-A12B (ExLlamaV3)</h2>
+<p>Four 12&nbsp;GB cards hold 48&nbsp;GB, enough for models that none of our tiers can run. We looked
+for the largest strong model that fits reliably and chose NVIDIA&#x27;s Nemotron 3.5 Super 120B-A12B,
+a mixture-of-experts model that uses 12B parameters per token, in turboderp&#x27;s 2.23-bits-per-weight
+EXL3 quantization (34.2&nbsp;GiB). It ran in tensor parallel over all four cards, text only, with a
+128K context.</p>
+<p><strong>This run used a newer engine than the weekly runs:</strong> ExLlamaV3 1.6.7, served by
+TabbyAPI, because this quantization needs ExLlamaV3 1.6.5 or later; the weekly runs pin 1.6.3. Like
+everything on this page, it is an exploration and never changes a pick.</p>
+<p>It ran the weekly tests in full. Quality: 86.5% on the general track (GSM8K 98%, IFEval 75%, with
+11 IFEval answers cut off at the 4096-token cap, which count as misses), 100% on long context,
+grounding and structured output, and 93.3% on format. Speed: 51&nbsp;tokens/s for one stream and 107
+across four. Every card peaked at about 10 to 10.5&nbsp;GB. For comparison, the 24&nbsp;GB tier&#x27;s
+general pick, Gemma 4 26B A4B on one RTX&nbsp;3090&nbsp;Ti, scores 96.0% on general at about 100
+tokens/s: the larger model does not win on our general suite, but it matched the best long-context
+score we have measured.</p>
+<p>We also tried the 2.70-bits-per-weight quantization (40.9&nbsp;GiB). It loaded with a 64K context
+at 11.3 to 11.9&nbsp;GB per card, then failed under load once long prompts arrived (the
+tensor-parallel workers timed out), and on the suites it finished it scored no better on general.
+2.23 bits per weight is this machine&#x27;s reliable limit for this model.</p>
+<!-- runs: nemotron-super-120b -->
+
 <h2>Setup notes</h2>
 <ul class="flat">
   <li><strong>vLLM on GeForce cards.</strong> Without peer-to-peer support, vLLM falls back from
@@ -123,6 +149,9 @@ small gain wasn't the socket hop.</p>
     above.</li>
   <li>The 3090&nbsp;Ti rows are from a different machine and week, and serve as a reference point,
     not a controlled comparison.</li>
+  <li>The 48&nbsp;GB preview ran on ExLlamaV3 1.6.7; every other ExLlamaV3 row ran on 1.6.3. It is one
+    run of one quantization, and its quality scores come from the same suites as the weekly runs but
+    are not part of any week.</li>
   <li>Compare TTFT only between runs of the same date. The 2026-11-24 runs used a harness that sends a
     fresh prompt with every request. The earlier runs, and the weekly 3090&nbsp;Ti rows, repeated
     one prompt per shape, so the engine could answer part of each from its prompt cache and their

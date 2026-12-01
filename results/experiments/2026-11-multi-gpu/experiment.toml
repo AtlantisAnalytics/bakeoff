@@ -43,3 +43,9 @@ bundles = [
   "results/experiments/2026-11-multi-gpu/runs/20261103T095624Z-gemma-4-12b-it-exl3-fit-speed-b3de8f94",
   "results/2026-11-02/runs/20261031T164045Z-gemma-4-12b-it-exl3-0a3b143c",
 ]
+
+[[group]]
+key = "nemotron-super-120b"
+bundles = [
+  "results/experiments/2026-11-multi-gpu/runs/20261125T034207Z-nemotron-3-5-super-120b-a12b-exl3-93dbef70",
+]

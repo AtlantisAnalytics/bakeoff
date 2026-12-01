@@ -137,9 +137,12 @@ def test_repo_page_matches_its_bundles():
     assert_balanced(h)
     for bad in ("<style", "style=", "<script"):
         assert bad not in h
-    # one table per group, in experiment.toml order: granite-3b, granite-8b, qwen-27b, gemma-12b
+    # one table per group, in experiment.toml order: granite-3b, granite-8b, qwen-27b, gemma-12b,
+    # nemotron-super-120b (the 48 GB preview)
     tables = [cells(t.split("</table>")[0]) for t in h.split("<table>")[1:]]
-    granite, _, qwen, _ = ({(r[0], r[1], r[3]): r for r in t} for t in tables)
+    granite, _, qwen, _, nemo = ({(r[0], r[1], r[3]): r for r in t} for t in tables)
+    preview = nemo[("4× RTX 3060 12 GB", "tensor parallel", "across sockets")]
+    assert preview[4] == "50.9" and preview[7] == "128K"
     assert granite[("2× RTX 3060 12 GB", "tensor parallel", "across sockets")][4] == "78.7"
     assert qwen[("2× RTX 3060 12 GB", "tensor parallel", "across sockets")][4] == "32.6"
     assert qwen[("3× RTX 3060 12 GB", "layer split", "across sockets")][2] == "2 of 3"
