@@ -187,8 +187,52 @@ def holding_page(site: SiteConfig) -> str:
 
 
 def _bundle_link(run: dict, site: SiteConfig) -> str:
+    if run.get("files_page"):  # a split week: some files live in the store, not the repository
+        return _link(run["files_page"], "Raw bundle")
     href = f"{site.repo_url.rstrip('/')}/tree/main/{run['bundle_path']}"
     return _link(href, "Raw bundle")
+
+
+def run_files_page(
+    week: str, run: dict, listed: dict, kept: frozenset[str], store_url: str, site: SiteConfig
+) -> str:
+    """Every file of a split-week run bundle, each linked where it lives: the repository for the
+    files the week's layout keeps in git, the content-addressed store for the rest."""
+    repo = site.repo_url.rstrip("/")
+    bundle = run["bundle_path"]
+    m = run["model"]
+    label = f"{m['label']} {m.get('quant') or ''}".strip()
+
+    def row(name: str, sha: str | None) -> str:
+        if name in kept or sha is None:
+            where, href = "repository", f"{repo}/blob/main/{bundle}/{name}"
+        else:
+            where, href = "store", f"{store_url.rstrip('/')}/sha256/{sha[:2]}/{sha}"
+        digest = f"<code>{_e(sha)}</code>" if sha else '<span class="muted">(the manifest)</span>'
+        return f"<tr><td>{_link(href, _e(name))}</td><td>{where}</td><td>{digest}</td></tr>"
+
+    rows = row("bundle.json", None) + "".join(
+        row(name, sha) for name, sha in sorted(listed.items()) if isinstance(sha, str)
+    )
+    main = f"""<h1 class="title">Raw bundle: {_e(label)}</h1>
+<p>Run <code>{_e(run["run_id"])}</code>, week of <a href="/weeks/{_e(week)}/">{_e(week)}</a>.
+From the week of 2026-11-30, a bundle keeps its small files in the
+<a href="{_e(repo)}/tree/main/{_e(bundle)}">repository</a> and its larger ones, the answers and the
+samples, in our file store, where each file is named by its SHA-256. A download is correct when its
+SHA-256 equals its name. <code>bundle.json</code> lists every file with its hash.</p>
+<div class="table-wrap"><table>
+<tr><th>File</th><th>Where</th><th>SHA-256</th></tr>
+{rows}
+</table></div>
+<p>To fetch and check them all at once, from a clone of the repository:
+<code>uv run bakeoff store fetch {_e(bundle)}</code></p>"""
+    return _layout(
+        f"bakeoff.si, raw bundle {run['run_id']}",
+        f"/weeks/{week}/runs/{run['run_id']}/",
+        site,
+        main,
+        week=week,
+    )
 
 
 def _model_cell(run: dict) -> str:
