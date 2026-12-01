@@ -81,10 +81,14 @@ def _summary(
     steps: dict[str, dict],
     incomplete: bool,
     kv: dict,
+    inconclusive_at: int | None = None,
 ) -> dict:
     passed = [int(s) for s, v in steps.items() if v["status"] == "pass"]
     return {
         "max_context_passed": max(passed) if passed else None,
+        # the step where an answer hit the length cap before showing the needle: the pass stopped
+        # there, so the real limit may be higher than max_context_passed
+        "inconclusive_at": inconclusive_at,
         "server_context": server_context,
         "server_context_probe": probe,
         "limit_source": source,
@@ -105,6 +109,9 @@ async def run_fit(
 ) -> tuple[list[dict], dict]:
     """Run the fit pass. On AbortRun the exception gains `partial = (records, summary)`.
 
+    An answer cut off at the length cap without the needle makes its step `inconclusive`: the
+    pass stops there and returns normally, with `inconclusive_at` set in the summary.
+
     `probe` records which runtime probe produced `server_context` (it goes in the summary).
     """
     if cfg.max_context > 0:
@@ -122,8 +129,12 @@ async def run_fit(
     steps: dict[str, dict] = {}
     kv = kv_summary(None)
 
+    inconclusive_at: int | None = None
+
     def summary(incomplete: bool = False) -> dict:
-        return _summary(server_context, probe, source, cal is not None, steps, incomplete, kv)
+        return _summary(
+            server_context, probe, source, cal is not None, steps, incomplete, kv, inconclusive_at
+        )
 
     ordered = sorted(cfg.steps)
     failed = False
@@ -194,6 +205,14 @@ async def run_fit(
                     budget.record(accepted or _expected_failure(r))
                 except AbortRun as exc:
                     tripped = tripped or exc
+            if step_error == "truncated output" and tripped is None:
+                # inconclusive, not an error: the answer ran out of tokens before it could show
+                # the needle. Stop here; the run still completes with everything measured so far.
+                steps[key] = {"status": "inconclusive", "reason": step_error}
+                for later in ordered[idx + 1 :]:
+                    steps[str(later)] = {"status": "not_run"}
+                inconclusive_at = step
+                break
             if step_error is not None:
                 steps[key] = {"status": "error", "reason": step_error}
                 for later in ordered[idx + 1 :]:

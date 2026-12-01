@@ -56,6 +56,24 @@ def test_thresholds(tmp_path):
     assert ineligible_reasons(run, RULES) == ["context_below_min"]
 
 
+def test_inconclusive_fit_below_min_names_the_cause(tmp_path):
+    import dataclasses
+
+    run = load_run(_mk(tmp_path, max_context=8192, label="C", weights="C"))
+    stopped = dataclasses.replace(run, fit={**run.fit, "inconclusive_at": 16384})
+    assert ineligible_reasons(stopped, RULES) == ["fit_inconclusive"]
+    none_passed = dataclasses.replace(stopped, max_context=None)
+    assert ineligible_reasons(none_passed, RULES) == ["fit_inconclusive"]
+
+
+def test_inconclusive_fit_above_min_is_eligible(tmp_path):
+    import dataclasses
+
+    run = load_run(_mk(tmp_path, max_context=32768, label="D", weights="D"))
+    stopped = dataclasses.replace(run, fit={**run.fit, "inconclusive_at": 65536})
+    assert ineligible_reasons(stopped, RULES) == []
+
+
 def test_private_suite_from_private_dir(tmp_path):
     p = _mk(tmp_path, private=("general/gsm8k",))
     assert (p / "private" / "general.gsm8k.jsonl").is_file()
