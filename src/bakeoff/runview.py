@@ -147,7 +147,11 @@ def ineligible_reasons(run: RunView, rules: dict) -> list[str]:
     reasons: list[str] = []
     if run.status != "complete":
         reasons.append("status_incomplete")
-    if run.max_context is None:
+    stopped = run.fit.get("inconclusive_at") if isinstance(run.fit, dict) else None
+    short = run.max_context is None or run.max_context < rules["min_context"]
+    if short and isinstance(stopped, int) and not isinstance(stopped, bool):
+        reasons.append("fit_inconclusive")  # the limit was never found, not found to be low
+    elif run.max_context is None:
         reasons.append("no_fit")
     elif run.max_context < rules["min_context"]:
         reasons.append("context_below_min")

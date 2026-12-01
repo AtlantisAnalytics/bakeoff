@@ -27,6 +27,7 @@ REASONS = {
     "status_incomplete": "Run did not complete",
     "no_fit": "No context-fit result",
     "context_below_min": "Usable context below the minimum",
+    "fit_inconclusive": "Context fit inconclusive: an answer hit the length cap",
     "no_speed": "No speed result",
     "decode_below_min": "Decode speed below the minimum",
 }

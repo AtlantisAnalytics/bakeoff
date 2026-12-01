@@ -294,20 +294,24 @@ def test_fit_records_carry_finish_reason():
     assert {r["finish_reason"] for r in records} == {"stop"}
 
 
-def test_length_truncated_without_key_is_error_not_fail():
+def test_length_truncated_without_key_is_inconclusive_and_completes():
     def reply(messages):
         text = "\n".join(str(m.get("content", "")) for m in messages)
         if len(text) > 20000:  # the 16k step: a reasoning model out of tokens mid-thought
             return FakeReply(content="thinking...", finish_reason="length")
         return default_responder(messages)
 
-    with pytest.raises(AbortRun) as ei:
-        go(FakeOpenAI(responder=reply), FitConfig(steps=[8192, 16384, 32768]))
-    _, s = ei.value.partial
-    assert s["steps"]["16384"]["status"] == "error"
-    assert s["steps"]["16384"]["reason"] == "truncated output"
+    _, s = go(FakeOpenAI(responder=reply), FitConfig(steps=[8192, 16384, 32768]))
+    assert s["steps"]["16384"] == {"status": "inconclusive", "reason": "truncated output"}
     assert s["steps"]["32768"]["status"] == "not_run"
     assert s["max_context_passed"] == 8192
+    assert s["inconclusive_at"] == 16384
+    assert s["incomplete"] is False
+
+
+def test_clean_fit_has_no_inconclusive_step():
+    _, s = go(FakeOpenAI(), FitConfig(steps=[8192]))
+    assert s["inconclusive_at"] is None
 
 
 def test_length_but_key_found_is_a_pass():

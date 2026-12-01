@@ -160,7 +160,10 @@ variable values, or GPU serials and UUIDs.
 - Output caps are 4096 tokens for the reasoning-heavy suites (`gsm8k`, `ifeval`, `structured/json`,
   `grounding/context-only`, `longctx/needle`) and for the fit pass, and 2048 for the rest. A model
   that needs more thinking than that is scored as truncated (a fail) in quality; in the fit pass a
-  truncated depth without the key is inconclusive and ends the run as incomplete, never a fail.
+  truncated depth without the key is inconclusive, never a fail. The pass stops at that step and the
+  run completes; the bundle's `fit.inconclusive_at` names the step. If the context verified below it
+  is under the 16K minimum, the run is listed as ineligible ("Context fit inconclusive") with its
+  quality and speed results shown.
   Each fit step keeps room for the whole 4096-token answer, so a 4096 step is skipped as too small.
 - llama.cpp's server shares one KV pool, the size of its context, across its slots. On llama.cpp the
   quality pass keeps the worst case of the requests in flight (the prompt at 3 characters per token,
