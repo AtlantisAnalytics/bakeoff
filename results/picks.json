@@ -1,10 +1,10 @@
 {
   "12gb": {
     "format": {
-      "bundle_sha256": "088ee1f785d9710a3ed6459537d4f7ec8c3c9eee44553a465b534fb6925d90a8",
+      "bundle_sha256": "37f02c553adb9e441752ef76246a935c2205e19c6d7f229217982403d243ed45",
       "label": "Granite 4.2 3B",
       "quant": "bf16",
-      "run_id": "20261205T110503Z-granite-4-2-3b-e0c9190c",
+      "run_id": "20261212T110411Z-granite-4-2-3b-8e5b56a0",
       "runtime": "vllm",
       "since_week": "2026-11-02",
       "tier": "12gb",
@@ -12,10 +12,10 @@
       "weights": "hf:ibm-granite/granite-4.2-3b@4e9c275e232f10211ec88644d106a1f6a1b60e06"
     },
     "general": {
-      "bundle_sha256": "088ee1f785d9710a3ed6459537d4f7ec8c3c9eee44553a465b534fb6925d90a8",
+      "bundle_sha256": "37f02c553adb9e441752ef76246a935c2205e19c6d7f229217982403d243ed45",
       "label": "Granite 4.2 3B",
       "quant": "bf16",
-      "run_id": "20261205T110503Z-granite-4-2-3b-e0c9190c",
+      "run_id": "20261212T110411Z-granite-4-2-3b-8e5b56a0",
       "runtime": "vllm",
       "since_week": "2026-11-02",
       "tier": "12gb",
@@ -23,10 +23,10 @@
       "weights": "hf:ibm-granite/granite-4.2-3b@4e9c275e232f10211ec88644d106a1f6a1b60e06"
     },
     "longctx": {
-      "bundle_sha256": "088ee1f785d9710a3ed6459537d4f7ec8c3c9eee44553a465b534fb6925d90a8",
+      "bundle_sha256": "37f02c553adb9e441752ef76246a935c2205e19c6d7f229217982403d243ed45",
       "label": "Granite 4.2 3B",
       "quant": "bf16",
-      "run_id": "20261205T110503Z-granite-4-2-3b-e0c9190c",
+      "run_id": "20261212T110411Z-granite-4-2-3b-8e5b56a0",
       "runtime": "vllm",
       "since_week": "2026-11-02",
       "tier": "12gb",
@@ -34,10 +34,10 @@
       "weights": "hf:ibm-granite/granite-4.2-3b@4e9c275e232f10211ec88644d106a1f6a1b60e06"
     },
     "structured": {
-      "bundle_sha256": "088ee1f785d9710a3ed6459537d4f7ec8c3c9eee44553a465b534fb6925d90a8",
+      "bundle_sha256": "37f02c553adb9e441752ef76246a935c2205e19c6d7f229217982403d243ed45",
       "label": "Granite 4.2 3B",
       "quant": "bf16",
-      "run_id": "20261205T110503Z-granite-4-2-3b-e0c9190c",
+      "run_id": "20261212T110411Z-granite-4-2-3b-8e5b56a0",
       "runtime": "vllm",
       "since_week": "2026-11-02",
       "tier": "12gb",
@@ -47,10 +47,10 @@
   },
   "24gb": {
     "format": {
-      "bundle_sha256": "bb0fead7b33c18d5c1400dee7509c4e2bba5b6815739b110afcd555c1e6631ee",
+      "bundle_sha256": "ba148c1879e130b555f05d7ce2f8e4596aa64a0793fe6005a8af61480fb61652",
       "label": "Qwen3.8 27B EXL3",
       "quant": "exl3-4bpw",
-      "run_id": "20261205T110535Z-qwen3-8-27b-exl3-fbad7696",
+      "run_id": "20261212T110536Z-qwen3-8-27b-exl3-8003f5d8",
       "runtime": "exllamav3",
       "since_week": "2026-11-02",
       "tier": "24gb",
@@ -58,10 +58,10 @@
       "weights": "hf:turboderp/Qwen3.8-27B-exl3@113cf7ab958054860e43fb7f3063b1af19171095"
     },
     "general": {
-      "bundle_sha256": "c3e9cb7dfb6ded18ab2767d60963af8f93da043ac8ecd1c34080e94937828843",
+      "bundle_sha256": "707c6141081e41d92854808a459d0defb30104450222d1acd7f12422cbeaafca",
       "label": "Gemma 4 26B A4B IT EXL3",
       "quant": "exl3-4.1bpw",
-      "run_id": "20261205T114147Z-gemma-4-26b-a4b-it-exl3-4011e8a1",
+      "run_id": "20261212T114157Z-gemma-4-26b-a4b-it-exl3-2c1503c2",
       "runtime": "exllamav3",
       "since_week": "2026-11-16",
       "tier": "24gb",
@@ -69,10 +69,10 @@
       "weights": "hf:turboderp/gemma-4-26B-A4B-it-exl3@7102602329b793263e5490c7a575d5364e6052cb"
     },
     "longctx": {
-      "bundle_sha256": "a02f351eb58cd01afe27cce9d4ea8d3622580944b1501696dbef49ef6e0d3ace",
+      "bundle_sha256": "63d9ddbc4f301c51db24c60021efd5c09129e97b97d8ec1b5f72493b331ca0ee",
       "label": "Granite 4.2 8B FP8",
       "quant": "fp8",
-      "run_id": "20261205T115549Z-granite-4-2-8b-fp8-4967cfa3",
+      "run_id": "20261212T115548Z-granite-4-2-8b-fp8-c6b4ef49",
       "runtime": "vllm",
       "since_week": "2026-11-02",
       "tier": "24gb",
@@ -82,10 +82,10 @@
   },
   "36gb-unified": {
     "format": {
-      "bundle_sha256": "4c115d0fa966a51783539948fcd0828d076e8568f5d779c15192f51434e5548d",
+      "bundle_sha256": "ad97318764266b09565e9ff3ec6745b23e11717bca19e90fed0747a532fc3daf",
       "label": "PhaiModelLab Phai A1 35B 1M GGUF",
       "quant": "Q4_K_M",
-      "run_id": "20261205T090513Z-phaimodellab-phai-a1-35b-1m-gguf-f2299b7b",
+      "run_id": "20261212T090754Z-phaimodellab-phai-a1-35b-1m-gguf-2e94b994",
       "runtime": "llamacpp",
       "since_week": "2026-11-30",
       "tier": "36gb-unified",
@@ -93,10 +93,10 @@
       "weights": "hf:bartowski/PhaiModelLab_Phai-A1-35B-1M-GGUF@7aee279dbb50c38b4ee7b024712764ddb4be5424"
     },
     "general": {
-      "bundle_sha256": "16bdc940abbbdd1d4c4ef8580ef242a65c1a85e6cbfac5e8fb2fb6dc129ac34f",
+      "bundle_sha256": "d727287f6cf45503fd771bbcac9f28ecaaee9c10482a5809d5f7216c9863adf5",
       "label": "Gemma 4 12B IT GGUF",
       "quant": "Q4_K_M",
-      "run_id": "20261205T101402Z-gemma-4-12b-it-gguf-c0c0a2c0",
+      "run_id": "20261212T101809Z-gemma-4-12b-it-gguf-9dd156a2",
       "runtime": "llamacpp",
       "since_week": "2026-11-16",
       "tier": "36gb-unified",
@@ -104,10 +104,10 @@
       "weights": "hf:bartowski/gemma-4-12B-it-GGUF@2ae7d41be21ca62de00a2d320ee9cec50daa3aa6"
     },
     "grounding": {
-      "bundle_sha256": "2fd36c8f9511b82e1ccf0332e3ca72606dc6609d92eef64ec55b2912347b8d71",
+      "bundle_sha256": "69fed77d9595ca0c64c8b8493ed1ea61cd47389ff4d02e7844b6279be1d1bd18",
       "label": "Qwen3.6 35B A3B GGUF",
       "quant": "Q4_K_M",
-      "run_id": "20261205T121042Z-qwen3-6-35b-a3b-gguf-0d5a2461",
+      "run_id": "20261212T121720Z-qwen3-6-35b-a3b-gguf-6fed5550",
       "runtime": "llamacpp",
       "since_week": "2026-11-30",
       "tier": "36gb-unified",
@@ -115,10 +115,10 @@
       "weights": "hf:ggml-org/Qwen3.6-35B-A3B-GGUF@7878dc9a905c7c9379e5e8d6a1aa9affdd6839c5"
     },
     "longctx": {
-      "bundle_sha256": "2fd36c8f9511b82e1ccf0332e3ca72606dc6609d92eef64ec55b2912347b8d71",
+      "bundle_sha256": "69fed77d9595ca0c64c8b8493ed1ea61cd47389ff4d02e7844b6279be1d1bd18",
       "label": "Qwen3.6 35B A3B GGUF",
       "quant": "Q4_K_M",
-      "run_id": "20261205T121042Z-qwen3-6-35b-a3b-gguf-0d5a2461",
+      "run_id": "20261212T121720Z-qwen3-6-35b-a3b-gguf-6fed5550",
       "runtime": "llamacpp",
       "since_week": "2026-11-16",
       "tier": "36gb-unified",
