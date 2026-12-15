@@ -1,0 +1,32 @@
+{
+  "bundle_format": "judge-m1",
+  "status": "incomplete",
+  "status_reason": "error",
+  "a": "ad97318764266b09565e9ff3ec6745b23e11717bca19e90fed0747a532fc3daf",
+  "b": "b63ada9240366687bec30ba29c0c6cc02822f7b0c36d3733a4bcc63a40e74ef6",
+  "suite": {
+    "key": "general/open-ended",
+    "hash": "bd3b526afc44cef56caf574f6e5f2267e4f266448a7f1338535274146f628d62"
+  },
+  "judge_model": "claude-haiku-5-5",
+  "prices": {
+    "in_per_mtok": 0.1,
+    "out_per_mtok": 0.5
+  },
+  "max_usd": 0.97883,
+  "estimate_usd": 0.086224,
+  "cost_usd": 0.02117055,
+  "counts": {
+    "a": 0,
+    "b": 0,
+    "tie": 0
+  },
+  "call_errors": 10,
+  "items_skipped": 0,
+  "win_rate_a": null,
+  "ci95": null,
+  "files": {
+    "items.jsonl": "b6fb3ac9678dc3b32a8bd7999fba7b21e6623bce18208807b5137531d1a949dc"
+  },
+  "bundle_sha256": "f54872429a0aab0c147c30f50289d68191edd1e117855c3e41985348f6064807"
+}

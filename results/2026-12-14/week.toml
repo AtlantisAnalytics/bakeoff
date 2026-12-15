@@ -1,0 +1,62 @@
+week = "2026-12-14"
+published_at = "2026-12-14T15:00:00Z"
+
+[[run]]
+bundle = "runs/20261212T110536Z-qwen3-8-27b-exl3-8003f5d8"
+tier = "24gb"
+license = "Apache-2.0"
+source_url = "https://huggingface.co/turboderp/Qwen3.8-27B-exl3"
+
+[[run]]
+bundle = "runs/20261212T114157Z-gemma-4-26b-a4b-it-exl3-2c1503c2"
+tier = "24gb"
+license = "Apache-2.0"
+source_url = "https://huggingface.co/turboderp/gemma-4-26B-A4B-it-exl3"
+
+[[run]]
+bundle = "runs/20261212T115548Z-granite-4-2-8b-fp8-c6b4ef49"
+tier = "24gb"
+license = "Apache-2.0"
+source_url = "https://huggingface.co/ibm-granite/granite-4.2-8b-fp8"
+
+[[run]]
+bundle = "runs/20261212T110411Z-granite-4-2-3b-8e5b56a0"
+tier = "12gb"
+license = "Apache-2.0"
+source_url = "https://huggingface.co/ibm-granite/granite-4.2-3b"
+
+[[run]]
+bundle = "runs/20261212T090754Z-phaimodellab-phai-a1-35b-1m-gguf-2e94b994"
+tier = "36gb-unified"
+license = "Apache-2.0"
+source_url = "https://huggingface.co/bartowski/PhaiModelLab_Phai-A1-35B-1M-GGUF"
+
+[[run]]
+bundle = "runs/20261212T101809Z-gemma-4-12b-it-gguf-9dd156a2"
+tier = "36gb-unified"
+license = "Apache-2.0"
+source_url = "https://huggingface.co/bartowski/gemma-4-12B-it-GGUF"
+
+[[run]]
+bundle = "runs/20261212T121720Z-qwen3-6-35b-a3b-gguf-6fed5550"
+tier = "36gb-unified"
+license = "Apache-2.0"
+source_url = "https://huggingface.co/ggml-org/Qwen3.6-35B-A3B-GGUF"
+
+[[run]]
+bundle = "runs/20261212T140633Z-sage-evolve-35b-gguf-926e3466"
+tier = "36gb-unified"
+license = "MIT"
+source_url = "https://huggingface.co/bartowski/Sage-Evolve-35B-GGUF"
+
+[[run]]
+bundle = "runs/20261212T154614Z-sage-evolve-35b-gguf-f4914ee7"
+tier = "36gb-unified"
+license = "MIT"
+source_url = "https://huggingface.co/bartowski/Sage-Evolve-35B-GGUF"
+
+[[judge]]
+bundle = "judge/judge-ad973187-vs-1e7dea08"
+
+[[judge]]
+bundle = "judge/judge-ad973187-vs-b63ada92"
