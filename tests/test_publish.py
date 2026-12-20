@@ -11,7 +11,9 @@ from bakeoff.bundle import _bundle_hash, verify_bundle, write_bundle
 from bakeoff.hashing import sha256_hex
 from bakeoff.publish import PublishError, publish, week_docs, write_picks
 from bakeoff.store import Store
+from bakeoff.web.pages import week_page
 from bakeoff.week import validate_week
+from bakeoff.weekcfg import load_site
 
 REPO = Path(__file__).resolve().parents[1]
 W1 = "2026-10-19"
@@ -879,3 +881,14 @@ def test_a_new_tier_with_no_earlier_picks_publishes(root):
     tier = next(t for t in doc["tiers"] if t["id"] == "48gb")
     assert [r["run_id"] for r in tier["runs"]] == [big.name]
     assert (root / "results" / W1 / "week.json").read_bytes() == before
+
+
+def test_a_week_with_no_48gb_runs_shows_the_tier_as_coming(root):
+    run(week_toml(root, [(bundle(root, "base", 6), "24gb")]), root)
+    doc = doc_of(root)
+    tier = next(t for t in doc["tiers"] if t["id"] == "48gb")
+    assert tier["coming"] is True and tier["runs"] == []
+    page = week_page(doc, load_site(REPO / "site.toml"))
+    section = page.split('id="tier-48gb"')[1].split("</section>")[0]
+    assert "Coming soon: this tier isn&#x27;t tested yet." in section
+    assert "No run fit this tier this week." not in section
