@@ -13,7 +13,7 @@ from bakeoff.publish import PublishError, publish, week_docs, write_picks
 from bakeoff.store import Store
 from bakeoff.web.pages import week_page
 from bakeoff.week import validate_week
-from bakeoff.weekcfg import load_site
+from bakeoff.weekcfg import load_site, load_tiers
 
 REPO = Path(__file__).resolve().parents[1]
 W1 = "2026-10-19"
@@ -881,6 +881,23 @@ def test_a_new_tier_with_no_earlier_picks_publishes(root):
     tier = next(t for t in doc["tiers"] if t["id"] == "48gb")
     assert [r["run_id"] for r in tier["runs"]] == [big.name]
     assert (root / "results" / W1 / "week.json").read_bytes() == before
+
+
+def test_a_coming_tier_with_runs_is_not_recorded_as_coming(root):
+    # tiers.toml still marks 48gb coming, but this week has a 48gb run.
+    assert 'id = "48gb"' in (root / "tiers.toml").read_text(encoding="utf-8")
+    assert load_tiers(root / "tiers.toml")["48gb"].coming is True
+    big = bundle(root, "big", 6, envelope="4× RTX 3060 12 GB (tensor parallel)")
+    run(week_toml(root, [(big, "48gb")]), root)
+    doc = doc_of(root)
+    assert validate_week(doc) == []
+    tier = next(t for t in doc["tiers"] if t["id"] == "48gb")
+    assert "coming" not in tier
+    assert [r["run_id"] for r in tier["runs"]] == [big.name]
+    page = week_page(doc, load_site(REPO / "site.toml"))
+    section = page.split('id="tier-48gb"')[1].split("</section>")[0]
+    assert "Coming soon" not in section
+    assert big.name in section
 
 
 def test_a_week_with_no_48gb_runs_shows_the_tier_as_coming(root):

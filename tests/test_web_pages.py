@@ -366,6 +366,7 @@ def test_coming_tier_without_runs(tmp_path):
 
 def test_coming_tier_with_runs_shows_them(tmp_path):
     d = _doc_for(tmp_path, [("r-cand", "big", {GSM: g(40)}, {})], {}, coming=True)
+    assert "coming" not in d["tiers"][0]  # a tier with runs this week isn't recorded as coming
     h = week_page(d, SITE)
     assert COMING not in h and "r-cand" in h
 
