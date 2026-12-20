@@ -863,3 +863,19 @@ def test_all_range_unchanged(root):
     out = run(toml, root)
     assert tree(out) == plain
     assert tree(out / "runs" / a.name) == tree(a)
+
+
+def test_a_new_tier_with_no_earlier_picks_publishes(root):
+    # Week 1 is published under the tier list as it was before 48gb existed.
+    current = (REPO / "tiers.toml").read_text(encoding="utf-8")
+    (root / "tiers.toml").write_text(current.split('[[tier]]\nid = "48gb"')[0], encoding="utf-8")
+    run(week_toml(root, [(bundle(root, "base", 6), "24gb")]), root)
+    before = (root / "results" / W1 / "week.json").read_bytes()
+    shutil.copy(REPO / "tiers.toml", root / "tiers.toml")
+    big = bundle(root, "big", 6, envelope="4× RTX 3060 12 GB (tensor parallel)")
+    run(week_toml(root, [(big, "48gb")], week=W2, at=AT2), root)
+    doc = doc_of(root, W2)
+    assert validate_week(doc) == []
+    tier = next(t for t in doc["tiers"] if t["id"] == "48gb")
+    assert [r["run_id"] for r in tier["runs"]] == [big.name]
+    assert (root / "results" / W1 / "week.json").read_bytes() == before
