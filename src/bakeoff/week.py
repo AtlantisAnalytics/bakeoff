@@ -225,7 +225,9 @@ def build_week(
                 "judge": judge_by_tier.get(tid, []),
             }
         )
-        if tier.coming:  # only when set, so weeks before the flag keep their bytes
+        # only when set, so weeks before the flag keep their bytes; and only while the tier has
+        # no runs, so the week a tier launches never calls it coming
+        if tier.coming and not out_tiers[-1]["runs"]:
             out_tiers[-1]["coming"] = True
         if res:
             picks_after[tid] = {t: dict(res.picks_after[t]) for t in sorted(res.picks_after)}

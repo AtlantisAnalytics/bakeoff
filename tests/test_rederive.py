@@ -148,7 +148,7 @@ def test_rederive_detects_byte_level_change(root, capsys):
 def test_rederive_with_a_tier_added_later(root):
     two_weeks(root)
     with (root / "tiers.toml").open("a", encoding="utf-8") as f:
-        f.write('\n[[tier]]\nid = "48gb"\nname = "48 GB"\nenvelope = "2× RTX 3090 Ti 24 GB"\n')
+        f.write('\n[[tier]]\nid = "96gb"\nname = "96 GB"\nenvelope = "2× RTX 3090 Ti 24 GB"\n')
     assert rederive(root, W1) == []
     assert rederive(root, W2) == []
 
@@ -157,8 +157,9 @@ def test_rederive_after_a_coming_tier_launches(root):
     """`coming` is a fact of the week it was published in, not of today's tiers.toml."""
     path = root / "tiers.toml"
     text = path.read_text(encoding="utf-8")
-    assert text.rstrip().endswith('(GPU limit raised to 32 GB)"')  # the Mac tier is the last table
-    path.write_text(text + "coming = true\n", encoding="utf-8")
+    mac = 'envelope = "Apple M4 Max 36 GB unified (GPU limit raised to 32 GB)"\n'
+    assert text.count(mac) == 1
+    path.write_text(text.replace(mac, mac + "coming = true\n"), encoding="utf-8")
     two_weeks(root)
     doc = json.loads((root / "results" / W1 / "week.json").read_text(encoding="utf-8"))
     assert next(t for t in doc["tiers"] if t["id"] == "36gb-unified")["coming"] is True

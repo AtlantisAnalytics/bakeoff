@@ -11,7 +11,9 @@ from bakeoff.bundle import _bundle_hash, verify_bundle, write_bundle
 from bakeoff.hashing import sha256_hex
 from bakeoff.publish import PublishError, publish, week_docs, write_picks
 from bakeoff.store import Store
+from bakeoff.web.pages import week_page
 from bakeoff.week import validate_week
+from bakeoff.weekcfg import load_site, load_tiers
 
 REPO = Path(__file__).resolve().parents[1]
 W1 = "2026-10-19"
@@ -863,3 +865,47 @@ def test_all_range_unchanged(root):
     out = run(toml, root)
     assert tree(out) == plain
     assert tree(out / "runs" / a.name) == tree(a)
+
+
+def test_a_new_tier_with_no_earlier_picks_publishes(root):
+    # Week 1 is published under the tier list as it was before 48gb existed.
+    current = (REPO / "tiers.toml").read_text(encoding="utf-8")
+    (root / "tiers.toml").write_text(current.split('[[tier]]\nid = "48gb"')[0], encoding="utf-8")
+    run(week_toml(root, [(bundle(root, "base", 6), "24gb")]), root)
+    before = (root / "results" / W1 / "week.json").read_bytes()
+    shutil.copy(REPO / "tiers.toml", root / "tiers.toml")
+    big = bundle(root, "big", 6, envelope="4× RTX 3060 12 GB (tensor parallel)")
+    run(week_toml(root, [(big, "48gb")], week=W2, at=AT2), root)
+    doc = doc_of(root, W2)
+    assert validate_week(doc) == []
+    tier = next(t for t in doc["tiers"] if t["id"] == "48gb")
+    assert [r["run_id"] for r in tier["runs"]] == [big.name]
+    assert (root / "results" / W1 / "week.json").read_bytes() == before
+
+
+def test_a_coming_tier_with_runs_is_not_recorded_as_coming(root):
+    # tiers.toml still marks 48gb coming, but this week has a 48gb run.
+    assert 'id = "48gb"' in (root / "tiers.toml").read_text(encoding="utf-8")
+    assert load_tiers(root / "tiers.toml")["48gb"].coming is True
+    big = bundle(root, "big", 6, envelope="4× RTX 3060 12 GB (tensor parallel)")
+    run(week_toml(root, [(big, "48gb")]), root)
+    doc = doc_of(root)
+    assert validate_week(doc) == []
+    tier = next(t for t in doc["tiers"] if t["id"] == "48gb")
+    assert "coming" not in tier
+    assert [r["run_id"] for r in tier["runs"]] == [big.name]
+    page = week_page(doc, load_site(REPO / "site.toml"))
+    section = page.split('id="tier-48gb"')[1].split("</section>")[0]
+    assert "Coming soon" not in section
+    assert big.name in section
+
+
+def test_a_week_with_no_48gb_runs_shows_the_tier_as_coming(root):
+    run(week_toml(root, [(bundle(root, "base", 6), "24gb")]), root)
+    doc = doc_of(root)
+    tier = next(t for t in doc["tiers"] if t["id"] == "48gb")
+    assert tier["coming"] is True and tier["runs"] == []
+    page = week_page(doc, load_site(REPO / "site.toml"))
+    section = page.split('id="tier-48gb"')[1].split("</section>")[0]
+    assert "Coming soon: this tier isn&#x27;t tested yet." in section
+    assert "No run fit this tier this week." not in section
