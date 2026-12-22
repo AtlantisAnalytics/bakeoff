@@ -1,0 +1,2139 @@
+{
+  "corrections": [],
+  "harness": [
+    {
+      "git_commit": "d0b0179c473a090b2bb3234f46b78cb7a5f66dc4",
+      "version": "0.1.0"
+    }
+  ],
+  "picks_after": {
+    "12gb": {
+      "format": {
+        "bundle_sha256": "99eb4045cab3ce3e8c317a8dc91d10d593ff45bf0cd7774729f05b8ee95b876b",
+        "label": "Granite 4.2 3B",
+        "quant": "bf16",
+        "run_id": "20261219T110453Z-granite-4-2-3b-4f772a9b",
+        "runtime": "vllm",
+        "since_week": "2026-11-02",
+        "tier": "12gb",
+        "track": "format",
+        "weights": "hf:ibm-granite/granite-4.2-3b@4e9c275e232f10211ec88644d106a1f6a1b60e06"
+      },
+      "general": {
+        "bundle_sha256": "99eb4045cab3ce3e8c317a8dc91d10d593ff45bf0cd7774729f05b8ee95b876b",
+        "label": "Granite 4.2 3B",
+        "quant": "bf16",
+        "run_id": "20261219T110453Z-granite-4-2-3b-4f772a9b",
+        "runtime": "vllm",
+        "since_week": "2026-11-02",
+        "tier": "12gb",
+        "track": "general",
+        "weights": "hf:ibm-granite/granite-4.2-3b@4e9c275e232f10211ec88644d106a1f6a1b60e06"
+      },
+      "longctx": {
+        "bundle_sha256": "99eb4045cab3ce3e8c317a8dc91d10d593ff45bf0cd7774729f05b8ee95b876b",
+        "label": "Granite 4.2 3B",
+        "quant": "bf16",
+        "run_id": "20261219T110453Z-granite-4-2-3b-4f772a9b",
+        "runtime": "vllm",
+        "since_week": "2026-11-02",
+        "tier": "12gb",
+        "track": "longctx",
+        "weights": "hf:ibm-granite/granite-4.2-3b@4e9c275e232f10211ec88644d106a1f6a1b60e06"
+      },
+      "structured": {
+        "bundle_sha256": "99eb4045cab3ce3e8c317a8dc91d10d593ff45bf0cd7774729f05b8ee95b876b",
+        "label": "Granite 4.2 3B",
+        "quant": "bf16",
+        "run_id": "20261219T110453Z-granite-4-2-3b-4f772a9b",
+        "runtime": "vllm",
+        "since_week": "2026-11-02",
+        "tier": "12gb",
+        "track": "structured",
+        "weights": "hf:ibm-granite/granite-4.2-3b@4e9c275e232f10211ec88644d106a1f6a1b60e06"
+      }
+    },
+    "24gb": {
+      "format": {
+        "bundle_sha256": "d9e03afd1dae0c2401f3a0b6db7fb20bd97b4db4a5a95220a8f1a6ff9058de9a",
+        "label": "Qwen3.8 27B EXL3",
+        "quant": "exl3-4bpw",
+        "run_id": "20261219T110535Z-qwen3-8-27b-exl3-a480ef37",
+        "runtime": "exllamav3",
+        "since_week": "2026-11-02",
+        "tier": "24gb",
+        "track": "format",
+        "weights": "hf:turboderp/Qwen3.8-27B-exl3@113cf7ab958054860e43fb7f3063b1af19171095"
+      },
+      "general": {
+        "bundle_sha256": "73aa749feb5aa67a81bddec9c7092792d5f7ed4148368303e854267eb10e69cd",
+        "label": "Gemma 4 26B A4B IT EXL3",
+        "quant": "exl3-4.1bpw",
+        "run_id": "20261219T114204Z-gemma-4-26b-a4b-it-exl3-b449b8dc",
+        "runtime": "exllamav3",
+        "since_week": "2026-11-16",
+        "tier": "24gb",
+        "track": "general",
+        "weights": "hf:turboderp/gemma-4-26B-A4B-it-exl3@7102602329b793263e5490c7a575d5364e6052cb"
+      },
+      "longctx": {
+        "bundle_sha256": "48f5e24e7e628db7f87539d7ae2da3287da221010c2c5f4013b7b7e265fd6672",
+        "label": "Granite 4.2 8B FP8",
+        "quant": "fp8",
+        "run_id": "20261219T115550Z-granite-4-2-8b-fp8-e6f850ae",
+        "runtime": "vllm",
+        "since_week": "2026-11-02",
+        "tier": "24gb",
+        "track": "longctx",
+        "weights": "hf:ibm-granite/granite-4.2-8b-fp8@6eb3735036ce2010f4ec8319820172a1c06508d7"
+      }
+    },
+    "36gb-unified": {
+      "format": {
+        "bundle_sha256": "4523b07624cd053e5de342262ec26a8791c44b06574471beb32cd9abadc151ca",
+        "label": "PhaiModelLab Phai A1 35B 1M GGUF",
+        "quant": "Q4_K_M",
+        "run_id": "20261219T090732Z-phaimodellab-phai-a1-35b-1m-gguf-dae8228c",
+        "runtime": "llamacpp",
+        "since_week": "2026-11-30",
+        "tier": "36gb-unified",
+        "track": "format",
+        "weights": "hf:bartowski/PhaiModelLab_Phai-A1-35B-1M-GGUF@7aee279dbb50c38b4ee7b024712764ddb4be5424"
+      },
+      "general": {
+        "bundle_sha256": "f789d73d185e896c9157f6fc9a95d954542c8ed8ffba2bb89f6479547ba698b3",
+        "label": "Gemma 4 12B IT GGUF",
+        "quant": "Q4_K_M",
+        "run_id": "20261219T101508Z-gemma-4-12b-it-gguf-c9df737d",
+        "runtime": "llamacpp",
+        "since_week": "2026-11-16",
+        "tier": "36gb-unified",
+        "track": "general",
+        "weights": "hf:bartowski/gemma-4-12B-it-GGUF@2ae7d41be21ca62de00a2d320ee9cec50daa3aa6"
+      },
+      "grounding": {
+        "bundle_sha256": "f00eb68f38591a9fdf4624d27b99d3d721814cedbbf7184cca61353f26120fbc",
+        "label": "Qwen3.6 35B A3B GGUF",
+        "quant": "Q4_K_M",
+        "run_id": "20261219T120941Z-qwen3-6-35b-a3b-gguf-274ba775",
+        "runtime": "llamacpp",
+        "since_week": "2026-11-30",
+        "tier": "36gb-unified",
+        "track": "grounding",
+        "weights": "hf:ggml-org/Qwen3.6-35B-A3B-GGUF@7878dc9a905c7c9379e5e8d6a1aa9affdd6839c5"
+      },
+      "longctx": {
+        "bundle_sha256": "f00eb68f38591a9fdf4624d27b99d3d721814cedbbf7184cca61353f26120fbc",
+        "label": "Qwen3.6 35B A3B GGUF",
+        "quant": "Q4_K_M",
+        "run_id": "20261219T120941Z-qwen3-6-35b-a3b-gguf-274ba775",
+        "runtime": "llamacpp",
+        "since_week": "2026-11-16",
+        "tier": "36gb-unified",
+        "track": "longctx",
+        "weights": "hf:ggml-org/Qwen3.6-35B-A3B-GGUF@7878dc9a905c7c9379e5e8d6a1aa9affdd6839c5"
+      }
+    }
+  },
+  "published_at": "2026-12-21T15:00:00Z",
+  "revision": 1,
+  "rules": {
+    "ci": 0.95,
+    "context_cap": 32768,
+    "min_context": 16384,
+    "min_decode_tps": 10.0,
+    "resamples": 10000,
+    "saturated_score": 1.0,
+    "speed_ratio": 0.8,
+    "version": 1
+  },
+  "schema": "bakeoff.week.v1",
+  "tiers": [
+    {
+      "envelope": "1× RTX 3060 12 GB",
+      "id": "12gb",
+      "judge": [],
+      "name": "12 GB",
+      "pick_status": {
+        "format": "re-measured",
+        "general": "re-measured",
+        "grounding": "saturated",
+        "longctx": "re-measured",
+        "structured": "re-measured"
+      },
+      "runs": [
+        {
+          "bundle_path": "results/2026-12-21/runs/20261219T110453Z-granite-4-2-3b-4f772a9b",
+          "bundle_sha256": "99eb4045cab3ce3e8c317a8dc91d10d593ff45bf0cd7774729f05b8ee95b876b",
+          "eligible": true,
+          "fit": {
+            "kv_cache_dtype": "auto",
+            "kv_capacity_tokens": 44784,
+            "kv_fraction_at_max": 0.7317,
+            "max_context_passed": 32768,
+            "server_context": 32768
+          },
+          "ineligible_reasons": [],
+          "memory": {},
+          "model": {
+            "label": "Granite 4.2 3B",
+            "license": "Apache-2.0",
+            "quant": "bf16",
+            "runtime": "vllm",
+            "source_url": "https://huggingface.co/ibm-granite/granite-4.2-3b",
+            "weights": "hf:ibm-granite/granite-4.2-3b@4e9c275e232f10211ec88644d106a1f6a1b60e06"
+          },
+          "pick_tracks": [
+            "format",
+            "general",
+            "longctx",
+            "structured"
+          ],
+          "quality": {
+            "tracks": {
+              "format": {
+                "score": 0.9666666666666667,
+                "suites": [
+                  {
+                    "accuracy": 0.9666666666666667,
+                    "ci95": [
+                      0.8332924860304112,
+                      0.9940915620051425
+                    ],
+                    "hash": "6c24304f5a30db56e9bb058c7a65efef434e8de3adfbd295ddf54b4a7321418b",
+                    "key": "format/exact-reply",
+                    "n": 30,
+                    "passed": 29,
+                    "version": 2
+                  }
+                ]
+              },
+              "general": {
+                "score": 0.8500000000000001,
+                "suites": [
+                  {
+                    "accuracy": 0.91,
+                    "ci95": [
+                      0.8377362530335634,
+                      0.9519280048361151
+                    ],
+                    "hash": "d4ec1bc3a8d9e923b4ea9c5c93d38408dacea29ef122ec9a282e0c580e73d2cf",
+                    "key": "general/gsm8k",
+                    "n": 100,
+                    "passed": 91,
+                    "version": 1
+                  },
+                  {
+                    "accuracy": 0.79,
+                    "ci95": [
+                      0.7001985069803768,
+                      0.8583445046835422
+                    ],
+                    "hash": "12bd8b43e444548de4682745d6bd30d6ee9625a7bbe0c0930620a6b08d9ca7d5",
+                    "key": "general/ifeval",
+                    "n": 100,
+                    "passed": 79,
+                    "version": 1
+                  },
+                  {
+                    "accuracy": null,
+                    "ci95": null,
+                    "hash": "bd3b526afc44cef56caf574f6e5f2267e4f266448a7f1338535274146f628d62",
+                    "key": "general/open-ended",
+                    "n": 20,
+                    "passed": null,
+                    "version": 1
+                  }
+                ]
+              },
+              "grounding": {
+                "score": 1.0,
+                "suites": [
+                  {
+                    "accuracy": 1.0,
+                    "ci95": [
+                      0.9123754607496077,
+                      1.0
+                    ],
+                    "hash": "391f19a5c5e85e1937355ffba0cb3aff2292fcd8dd46ea6fac5d7f807c844e68",
+                    "key": "grounding/context-only",
+                    "n": 40,
+                    "passed": 40,
+                    "version": 2
+                  }
+                ]
+              },
+              "longctx": {
+                "score": 0.7037037037037037,
+                "suites": [
+                  {
+                    "accuracy": 0.7037037037037037,
+                    "ci95": [
+                      0.515189666191624,
+                      0.8414714668235244
+                    ],
+                    "hash": "088d1c665dd04cc80bd77e4863ebc97cdc33a326ad8fd4aae8c3e39a20614ea7",
+                    "key": "longctx/needle",
+                    "n": 27,
+                    "passed": 19,
+                    "version": 2
+                  }
+                ]
+              },
+              "structured": {
+                "score": 0.9666666666666667,
+                "suites": [
+                  {
+                    "accuracy": 0.9666666666666667,
+                    "ci95": [
+                      0.8332924860304112,
+                      0.9940915620051425
+                    ],
+                    "extractable_accuracy": 0.9666666666666667,
+                    "extractable_ci95": [
+                      0.8332924860304112,
+                      0.9940915620051425
+                    ],
+                    "hash": "77d499ef0fa8d7b8b903d3afb89f429a9a6060b94ed15128c1f1c7ee41f23bcd",
+                    "key": "structured/json",
+                    "n": 30,
+                    "passed": 29,
+                    "version": 2
+                  }
+                ]
+              }
+            }
+          },
+          "role": "pick",
+          "run_id": "20261219T110453Z-granite-4-2-3b-4f772a9b",
+          "speed": {
+            "long@1": {
+              "aggregate_tps": {
+                "max": 39.86263100670684,
+                "median": 39.80417731067948,
+                "min": 39.700685514960185,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 44.013247726595175,
+                "median": 43.942378260815275,
+                "min": 43.853879908813916,
+                "n": 5
+              },
+              "prefill_tps": {
+                "max": 2903.7320777027862,
+                "median": 2878.594750816244,
+                "min": 2831.946636880355,
+                "n": 5
+              },
+              "ttft_s": {
+                "max": 0.6334865130002072,
+                "median": 0.6283939899999496,
+                "min": 0.6271239739999146,
+                "n": 5
+              }
+            },
+            "long@4": {
+              "aggregate_tps": {
+                "max": 109.27807305380723,
+                "median": 109.07039883621457,
+                "min": 108.29731973827198,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 35.88301219587958,
+                "median": 32.824300396931584,
+                "min": 29.229067867655104,
+                "n": 20
+              },
+              "prefill_tps": {
+                "max": 2976.7320194064932,
+                "median": 1170.6019752539069,
+                "min": 772.9311366290682,
+                "n": 20
+              },
+              "ttft_s": {
+                "max": 2.3313849249998384,
+                "median": 1.5784032814999591,
+                "min": 0.6060337269996126,
+                "n": 20
+              }
+            },
+            "short@1": {
+              "aggregate_tps": {
+                "max": 45.11361458780685,
+                "median": 45.07049333873398,
+                "min": 44.88602263837477,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 45.6934520722857,
+                "median": 45.65053018689661,
+                "min": 45.60014836206624,
+                "n": 5
+              },
+              "prefill_tps": {
+                "max": 1435.0150561751193,
+                "median": 1405.846288473201,
+                "min": 1195.533580028624,
+                "n": 5
+              },
+              "ttft_s": {
+                "max": 0.11124739800015959,
+                "median": 0.09424850100003823,
+                "min": 0.09389362199999596,
+                "n": 5
+              }
+            },
+            "short@4": {
+              "aggregate_tps": {
+                "max": 151.60841451348958,
+                "median": 150.89656432993146,
+                "min": 149.08681564979128,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 38.932623059625136,
+                "median": 38.90574559660453,
+                "min": 37.96949561068615,
+                "n": 20
+              },
+              "prefill_tps": {
+                "max": 1634.172056219558,
+                "median": 576.5883953972527,
+                "min": 419.8930291499699,
+                "n": 20
+              },
+              "ttft_s": {
+                "max": 0.3128447660001257,
+                "median": 0.22821306400010144,
+                "min": 0.07955098699994778,
+                "n": 20
+              }
+            }
+          },
+          "verdicts": {}
+        }
+      ]
+    },
+    {
+      "envelope": "1× RTX 3090 Ti 24 GB",
+      "id": "24gb",
+      "judge": [],
+      "name": "24 GB",
+      "pick_status": {
+        "format": "re-measured",
+        "general": "re-measured",
+        "grounding": "saturated",
+        "longctx": "re-measured",
+        "structured": "saturated"
+      },
+      "runs": [
+        {
+          "bundle_path": "results/2026-12-21/runs/20261219T110535Z-qwen3-8-27b-exl3-a480ef37",
+          "bundle_sha256": "d9e03afd1dae0c2401f3a0b6db7fb20bd97b4db4a5a95220a8f1a6ff9058de9a",
+          "eligible": true,
+          "fit": {
+            "kv_cache_dtype": null,
+            "kv_capacity_tokens": null,
+            "kv_fraction_at_max": null,
+            "max_context_passed": 65536,
+            "server_context": 65536
+          },
+          "ineligible_reasons": [],
+          "memory": {},
+          "model": {
+            "label": "Qwen3.8 27B EXL3",
+            "license": "Apache-2.0",
+            "quant": "exl3-4bpw",
+            "runtime": "exllamav3",
+            "source_url": "https://huggingface.co/turboderp/Qwen3.8-27B-exl3",
+            "weights": "hf:turboderp/Qwen3.8-27B-exl3@113cf7ab958054860e43fb7f3063b1af19171095"
+          },
+          "pick_tracks": [
+            "format"
+          ],
+          "quality": {
+            "tracks": {
+              "format": {
+                "score": 0.9666666666666667,
+                "suites": [
+                  {
+                    "accuracy": 0.9666666666666667,
+                    "ci95": [
+                      0.8332924860304112,
+                      0.9940915620051425
+                    ],
+                    "hash": "6c24304f5a30db56e9bb058c7a65efef434e8de3adfbd295ddf54b4a7321418b",
+                    "key": "format/exact-reply",
+                    "n": 30,
+                    "passed": 29,
+                    "version": 2
+                  }
+                ]
+              },
+              "general": {
+                "score": 0.875,
+                "suites": [
+                  {
+                    "accuracy": 0.98,
+                    "ci95": [
+                      0.9299868370580063,
+                      0.9944981477650318
+                    ],
+                    "hash": "d4ec1bc3a8d9e923b4ea9c5c93d38408dacea29ef122ec9a282e0c580e73d2cf",
+                    "key": "general/gsm8k",
+                    "n": 100,
+                    "passed": 98,
+                    "version": 1
+                  },
+                  {
+                    "accuracy": 0.77,
+                    "ci95": [
+                      0.6784543514317231,
+                      0.841568452531236
+                    ],
+                    "hash": "12bd8b43e444548de4682745d6bd30d6ee9625a7bbe0c0930620a6b08d9ca7d5",
+                    "key": "general/ifeval",
+                    "n": 100,
+                    "passed": 77,
+                    "version": 1
+                  },
+                  {
+                    "accuracy": null,
+                    "ci95": null,
+                    "hash": "bd3b526afc44cef56caf574f6e5f2267e4f266448a7f1338535274146f628d62",
+                    "key": "general/open-ended",
+                    "n": 20,
+                    "passed": null,
+                    "version": 1
+                  }
+                ]
+              },
+              "grounding": {
+                "score": 1.0,
+                "suites": [
+                  {
+                    "accuracy": 1.0,
+                    "ci95": [
+                      0.9123754607496077,
+                      1.0
+                    ],
+                    "hash": "391f19a5c5e85e1937355ffba0cb3aff2292fcd8dd46ea6fac5d7f807c844e68",
+                    "key": "grounding/context-only",
+                    "n": 40,
+                    "passed": 40,
+                    "version": 2
+                  }
+                ]
+              },
+              "longctx": {
+                "score": 0.8888888888888888,
+                "suites": [
+                  {
+                    "accuracy": 0.8888888888888888,
+                    "ci95": [
+                      0.7194181745602705,
+                      0.9614803521050127
+                    ],
+                    "hash": "088d1c665dd04cc80bd77e4863ebc97cdc33a326ad8fd4aae8c3e39a20614ea7",
+                    "key": "longctx/needle",
+                    "n": 27,
+                    "passed": 24,
+                    "version": 2
+                  }
+                ]
+              },
+              "structured": {
+                "score": 1.0,
+                "suites": [
+                  {
+                    "accuracy": 1.0,
+                    "ci95": [
+                      0.8864829086095221,
+                      1.0
+                    ],
+                    "extractable_accuracy": 1.0,
+                    "extractable_ci95": [
+                      0.8864829086095221,
+                      1.0
+                    ],
+                    "hash": "77d499ef0fa8d7b8b903d3afb89f429a9a6060b94ed15128c1f1c7ee41f23bcd",
+                    "key": "structured/json",
+                    "n": 30,
+                    "passed": 30,
+                    "version": 2
+                  }
+                ]
+              }
+            }
+          },
+          "role": "pick",
+          "run_id": "20261219T110535Z-qwen3-8-27b-exl3-a480ef37",
+          "speed": {
+            "long@1": {
+              "aggregate_tps": {
+                "max": 34.702679979026996,
+                "median": 34.54777008300014,
+                "min": 34.47427906715331,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 46.918040221075024,
+                "median": 46.894349522362354,
+                "min": 46.82925818777684,
+                "n": 5
+              },
+              "prefill_tps": {
+                "max": 1212.4921413612662,
+                "median": 1201.5427489832093,
+                "min": 1193.9119543401607,
+                "n": 5
+              },
+              "ttft_s": {
+                "max": 1.9875243989999944,
+                "median": 1.9750200099999802,
+                "min": 1.9398063870000897,
+                "n": 5
+              }
+            },
+            "long@4": {
+              "aggregate_tps": {
+                "max": 73.75897675514244,
+                "median": 73.0995377302311,
+                "min": 72.4504190729073,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 40.75785767289605,
+                "median": 40.529861861300745,
+                "min": 40.05265973543811,
+                "n": 20
+              },
+              "prefill_tps": {
+                "max": 311.45797471256793,
+                "median": 307.3685344397823,
+                "min": 298.7534825817545,
+                "n": 20
+              },
+              "ttft_s": {
+                "max": 7.8760588150000785,
+                "median": 7.63449627749992,
+                "min": 7.599084437000101,
+                "n": 20
+              }
+            },
+            "short@1": {
+              "aggregate_tps": {
+                "max": 44.87937129654321,
+                "median": 44.8437711260577,
+                "min": 44.830028374623545,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 47.31869973200476,
+                "median": 47.310485794714936,
+                "min": 47.295838711928916,
+                "n": 5
+              },
+              "prefill_tps": {
+                "max": 627.5032004701027,
+                "median": 621.4092334288767,
+                "min": 612.3296114331787,
+                "n": 5
+              },
+              "ttft_s": {
+                "max": 0.3196326570000565,
+                "median": 0.3187234740000804,
+                "min": 0.3151897220000137,
+                "n": 5
+              }
+            },
+            "short@4": {
+              "aggregate_tps": {
+                "max": 140.042325963172,
+                "median": 139.9903777559161,
+                "min": 139.39773833624832,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 41.499869273215076,
+                "median": 41.34056226316246,
+                "min": 39.604480250398346,
+                "n": 20
+              },
+              "prefill_tps": {
+                "max": 226.11482825460314,
+                "median": 171.02991611603093,
+                "min": 162.70219522826412,
+                "n": 20
+              },
+              "ttft_s": {
+                "max": 1.195606898999813,
+                "median": 1.1444576845000256,
+                "min": 0.8762444430001324,
+                "n": 20
+              }
+            }
+          },
+          "verdicts": {
+            "general": {
+              "computed": "hold",
+              "diff": -0.085,
+              "diff_ci95": [
+                -0.13,
+                -0.04
+              ],
+              "final": "hold",
+              "new_pick": false,
+              "reasons": [
+                "not_better",
+                "slower_than_ratio"
+              ]
+            },
+            "longctx": {
+              "computed": "watch",
+              "diff": 0.037037037037037035,
+              "diff_ci95": [
+                -0.1111111111111111,
+                0.18518518518518517
+              ],
+              "final": "watch",
+              "new_pick": false,
+              "reasons": [
+                "ci_includes_zero",
+                "slower_than_ratio"
+              ]
+            }
+          }
+        },
+        {
+          "bundle_path": "results/2026-12-21/runs/20261219T114204Z-gemma-4-26b-a4b-it-exl3-b449b8dc",
+          "bundle_sha256": "73aa749feb5aa67a81bddec9c7092792d5f7ed4148368303e854267eb10e69cd",
+          "eligible": true,
+          "fit": {
+            "kv_cache_dtype": null,
+            "kv_capacity_tokens": null,
+            "kv_fraction_at_max": null,
+            "max_context_passed": 131072,
+            "server_context": 131072
+          },
+          "ineligible_reasons": [],
+          "memory": {},
+          "model": {
+            "label": "Gemma 4 26B A4B IT EXL3",
+            "license": "Apache-2.0",
+            "quant": "exl3-4.1bpw",
+            "runtime": "exllamav3",
+            "source_url": "https://huggingface.co/turboderp/gemma-4-26B-A4B-it-exl3",
+            "weights": "hf:turboderp/gemma-4-26B-A4B-it-exl3@7102602329b793263e5490c7a575d5364e6052cb"
+          },
+          "pick_tracks": [
+            "general"
+          ],
+          "quality": {
+            "tracks": {
+              "format": {
+                "score": 0.9333333333333333,
+                "suites": [
+                  {
+                    "accuracy": 0.9333333333333333,
+                    "ci95": [
+                      0.7867618227892791,
+                      0.9815233646723066
+                    ],
+                    "hash": "6c24304f5a30db56e9bb058c7a65efef434e8de3adfbd295ddf54b4a7321418b",
+                    "key": "format/exact-reply",
+                    "n": 30,
+                    "passed": 28,
+                    "version": 2
+                  }
+                ]
+              },
+              "general": {
+                "score": 0.96,
+                "suites": [
+                  {
+                    "accuracy": 0.98,
+                    "ci95": [
+                      0.9299868370580063,
+                      0.9944981477650318
+                    ],
+                    "hash": "d4ec1bc3a8d9e923b4ea9c5c93d38408dacea29ef122ec9a282e0c580e73d2cf",
+                    "key": "general/gsm8k",
+                    "n": 100,
+                    "passed": 98,
+                    "version": 1
+                  },
+                  {
+                    "accuracy": 0.94,
+                    "ci95": [
+                      0.8752303146877748,
+                      0.9722142547333433
+                    ],
+                    "hash": "12bd8b43e444548de4682745d6bd30d6ee9625a7bbe0c0930620a6b08d9ca7d5",
+                    "key": "general/ifeval",
+                    "n": 100,
+                    "passed": 94,
+                    "version": 1
+                  },
+                  {
+                    "accuracy": null,
+                    "ci95": null,
+                    "hash": "bd3b526afc44cef56caf574f6e5f2267e4f266448a7f1338535274146f628d62",
+                    "key": "general/open-ended",
+                    "n": 20,
+                    "passed": null,
+                    "version": 1
+                  }
+                ]
+              },
+              "grounding": {
+                "score": 0.975,
+                "suites": [
+                  {
+                    "accuracy": 0.975,
+                    "ci95": [
+                      0.8711834051199223,
+                      0.9955732825922052
+                    ],
+                    "hash": "391f19a5c5e85e1937355ffba0cb3aff2292fcd8dd46ea6fac5d7f807c844e68",
+                    "key": "grounding/context-only",
+                    "n": 40,
+                    "passed": 39,
+                    "version": 2
+                  }
+                ]
+              },
+              "longctx": {
+                "score": 0.9259259259259259,
+                "suites": [
+                  {
+                    "accuracy": 0.9259259259259259,
+                    "ci95": [
+                      0.7663002270926937,
+                      0.9794457783026165
+                    ],
+                    "hash": "088d1c665dd04cc80bd77e4863ebc97cdc33a326ad8fd4aae8c3e39a20614ea7",
+                    "key": "longctx/needle",
+                    "n": 27,
+                    "passed": 25,
+                    "version": 2
+                  }
+                ]
+              },
+              "structured": {
+                "score": 1.0,
+                "suites": [
+                  {
+                    "accuracy": 1.0,
+                    "ci95": [
+                      0.8864829086095221,
+                      1.0
+                    ],
+                    "extractable_accuracy": 1.0,
+                    "extractable_ci95": [
+                      0.8864829086095221,
+                      1.0
+                    ],
+                    "hash": "77d499ef0fa8d7b8b903d3afb89f429a9a6060b94ed15128c1f1c7ee41f23bcd",
+                    "key": "structured/json",
+                    "n": 30,
+                    "passed": 30,
+                    "version": 2
+                  }
+                ]
+              }
+            }
+          },
+          "role": "pick",
+          "run_id": "20261219T114204Z-gemma-4-26b-a4b-it-exl3-b449b8dc",
+          "speed": {
+            "long@1": {
+              "aggregate_tps": {
+                "max": 83.86301555195593,
+                "median": 83.14158664179475,
+                "min": 82.7929951457363,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 107.34935689165415,
+                "median": 106.16444481651024,
+                "min": 105.4355863168328,
+                "n": 5
+              },
+              "prefill_tps": {
+                "max": 3393.631309460727,
+                "median": 3382.2770650591096,
+                "min": 3375.787394101967,
+                "n": 5
+              },
+              "ttft_s": {
+                "max": 0.6780666230001771,
+                "median": 0.6771507540001949,
+                "min": 0.6731170389998624,
+                "n": 5
+              }
+            },
+            "long@4": {
+              "aggregate_tps": {
+                "max": 190.96875797686027,
+                "median": 189.74501153314037,
+                "min": 189.48996212288685,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 80.97348899296001,
+                "median": 79.84015682244794,
+                "min": 79.46495778972172,
+                "n": 20
+              },
+              "prefill_tps": {
+                "max": 1049.5510400087571,
+                "median": 1039.6658231219235,
+                "min": 1031.764951198239,
+                "n": 20
+              },
+              "ttft_s": {
+                "max": 2.211698126000101,
+                "median": 2.1964095265000196,
+                "min": 2.19036810300031,
+                "n": 20
+              }
+            },
+            "short@1": {
+              "aggregate_tps": {
+                "max": 101.87361909164396,
+                "median": 101.10370535289475,
+                "min": 99.7808273202263,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 106.28984567161352,
+                "median": 105.70346407078405,
+                "min": 103.8252268475253,
+                "n": 5
+              },
+              "prefill_tps": {
+                "max": 1423.712968954329,
+                "median": 1374.7308195653563,
+                "min": 1303.8629547728103,
+                "n": 5
+              },
+              "ttft_s": {
+                "max": 0.11964447600030326,
+                "median": 0.1110410649998812,
+                "min": 0.10957264799981203,
+                "n": 5
+              }
+            },
+            "short@4": {
+              "aggregate_tps": {
+                "max": 294.9214043688268,
+                "median": 289.4715269513554,
+                "min": 288.67380020164796,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 82.74937768152658,
+                "median": 81.00998199177545,
+                "min": 78.65597329271613,
+                "n": 20
+              },
+              "prefill_tps": {
+                "max": 538.16560617832,
+                "median": 411.0338867506318,
+                "min": 383.179801201072,
+                "n": 20
+              },
+              "ttft_s": {
+                "max": 0.40136130300015793,
+                "median": 0.3762742219998927,
+                "min": 0.29173176099993725,
+                "n": 20
+              }
+            }
+          },
+          "verdicts": {
+            "format": {
+              "computed": "hold",
+              "diff": -0.03333333333333333,
+              "diff_ci95": [
+                -0.16666666666666666,
+                0.06666666666666667
+              ],
+              "final": "hold",
+              "new_pick": false,
+              "reasons": [
+                "not_better"
+              ]
+            },
+            "longctx": {
+              "computed": "watch",
+              "diff": 0.07407407407407407,
+              "diff_ci95": [
+                -0.07407407407407407,
+                0.2222222222222222
+              ],
+              "final": "watch",
+              "new_pick": false,
+              "reasons": [
+                "ci_includes_zero"
+              ]
+            }
+          }
+        },
+        {
+          "bundle_path": "results/2026-12-21/runs/20261219T115550Z-granite-4-2-8b-fp8-e6f850ae",
+          "bundle_sha256": "48f5e24e7e628db7f87539d7ae2da3287da221010c2c5f4013b7b7e265fd6672",
+          "eligible": true,
+          "fit": {
+            "kv_cache_dtype": "auto",
+            "kv_capacity_tokens": 79856,
+            "kv_fraction_at_max": 0.8207,
+            "max_context_passed": 65536,
+            "server_context": 65536
+          },
+          "ineligible_reasons": [],
+          "memory": {},
+          "model": {
+            "label": "Granite 4.2 8B FP8",
+            "license": "Apache-2.0",
+            "quant": "fp8",
+            "runtime": "vllm",
+            "source_url": "https://huggingface.co/ibm-granite/granite-4.2-8b-fp8",
+            "weights": "hf:ibm-granite/granite-4.2-8b-fp8@6eb3735036ce2010f4ec8319820172a1c06508d7"
+          },
+          "pick_tracks": [
+            "longctx"
+          ],
+          "quality": {
+            "tracks": {
+              "format": {
+                "score": 0.9,
+                "suites": [
+                  {
+                    "accuracy": 0.9,
+                    "ci95": [
+                      0.7437855868473339,
+                      0.9654007400402839
+                    ],
+                    "hash": "6c24304f5a30db56e9bb058c7a65efef434e8de3adfbd295ddf54b4a7321418b",
+                    "key": "format/exact-reply",
+                    "n": 30,
+                    "passed": 27,
+                    "version": 2
+                  }
+                ]
+              },
+              "general": {
+                "score": 0.775,
+                "suites": [
+                  {
+                    "accuracy": 0.9,
+                    "ci95": [
+                      0.8256326956323347,
+                      0.9447714583868639
+                    ],
+                    "hash": "d4ec1bc3a8d9e923b4ea9c5c93d38408dacea29ef122ec9a282e0c580e73d2cf",
+                    "key": "general/gsm8k",
+                    "n": 100,
+                    "passed": 90,
+                    "version": 1
+                  },
+                  {
+                    "accuracy": 0.65,
+                    "ci95": [
+                      0.5525426042919797,
+                      0.7363589534652197
+                    ],
+                    "hash": "12bd8b43e444548de4682745d6bd30d6ee9625a7bbe0c0930620a6b08d9ca7d5",
+                    "key": "general/ifeval",
+                    "n": 100,
+                    "passed": 65,
+                    "version": 1
+                  },
+                  {
+                    "accuracy": null,
+                    "ci95": null,
+                    "hash": "bd3b526afc44cef56caf574f6e5f2267e4f266448a7f1338535274146f628d62",
+                    "key": "general/open-ended",
+                    "n": 20,
+                    "passed": null,
+                    "version": 1
+                  }
+                ]
+              },
+              "grounding": {
+                "score": 1.0,
+                "suites": [
+                  {
+                    "accuracy": 1.0,
+                    "ci95": [
+                      0.9123754607496077,
+                      1.0
+                    ],
+                    "hash": "391f19a5c5e85e1937355ffba0cb3aff2292fcd8dd46ea6fac5d7f807c844e68",
+                    "key": "grounding/context-only",
+                    "n": 40,
+                    "passed": 40,
+                    "version": 2
+                  }
+                ]
+              },
+              "longctx": {
+                "score": 0.8518518518518519,
+                "suites": [
+                  {
+                    "accuracy": 0.8518518518518519,
+                    "ci95": [
+                      0.6752093665317052,
+                      0.9408416814035512
+                    ],
+                    "hash": "088d1c665dd04cc80bd77e4863ebc97cdc33a326ad8fd4aae8c3e39a20614ea7",
+                    "key": "longctx/needle",
+                    "n": 27,
+                    "passed": 23,
+                    "version": 2
+                  }
+                ]
+              },
+              "structured": {
+                "score": 0.9333333333333333,
+                "suites": [
+                  {
+                    "accuracy": 0.9333333333333333,
+                    "ci95": [
+                      0.7867618227892791,
+                      0.9815233646723066
+                    ],
+                    "extractable_accuracy": 0.9333333333333333,
+                    "extractable_ci95": [
+                      0.7867618227892791,
+                      0.9815233646723066
+                    ],
+                    "hash": "77d499ef0fa8d7b8b903d3afb89f429a9a6060b94ed15128c1f1c7ee41f23bcd",
+                    "key": "structured/json",
+                    "n": 30,
+                    "passed": 28,
+                    "version": 2
+                  }
+                ]
+              }
+            }
+          },
+          "role": "pick",
+          "run_id": "20261219T115550Z-granite-4-2-8b-fp8-e6f850ae",
+          "speed": {
+            "long@1": {
+              "aggregate_tps": {
+                "max": 73.52593638866696,
+                "median": 73.3739812425393,
+                "min": 73.3317779262281,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 83.30811084990577,
+                "median": 83.29508447552148,
+                "min": 83.23497469973708,
+                "n": 5
+              },
+              "prefill_tps": {
+                "max": 4290.626172673584,
+                "median": 4251.6137494908535,
+                "min": 4212.845365673903,
+                "n": 5
+              },
+              "ttft_s": {
+                "max": 0.4275700449998112,
+                "median": 0.4272939160000533,
+                "min": 0.42045145100019,
+                "n": 5
+              }
+            },
+            "long@4": {
+              "aggregate_tps": {
+                "max": 203.53199720425255,
+                "median": 203.2130552375998,
+                "min": 202.91637598170206,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 75.38033783534605,
+                "median": 66.03925976031877,
+                "min": 55.79151484020976,
+                "n": 20
+              },
+              "prefill_tps": {
+                "max": 4126.306413146331,
+                "median": 1617.8999911820388,
+                "min": 1084.1372433585184,
+                "n": 20
+              },
+              "ttft_s": {
+                "max": 1.654772041999422,
+                "median": 1.1467957459999525,
+                "min": 0.4371948709995195,
+                "n": 20
+              }
+            },
+            "short@1": {
+              "aggregate_tps": {
+                "max": 85.00380650034312,
+                "median": 84.99022476463378,
+                "min": 84.95385322123408,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 86.17769277288777,
+                "median": 86.15986715819,
+                "min": 86.11826513548881,
+                "n": 5
+              },
+              "prefill_tps": {
+                "max": 2559.673926573927,
+                "median": 2540.283112479737,
+                "min": 2499.8751482695466,
+                "n": 5
+              },
+              "ttft_s": {
+                "max": 0.053108703999896534,
+                "median": 0.05245316600030492,
+                "min": 0.05235041800006002,
+                "n": 5
+              }
+            },
+            "short@4": {
+              "aggregate_tps": {
+                "max": 323.3632790319005,
+                "median": 322.8784523214945,
+                "min": 319.7690594876504,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 84.15733279503021,
+                "median": 84.06568839082716,
+                "min": 82.05224300226602,
+                "n": 20
+              },
+              "prefill_tps": {
+                "max": 2255.57122245222,
+                "median": 996.0231882877815,
+                "min": 761.1997559793351,
+                "n": 20
+              },
+              "ttft_s": {
+                "max": 0.17078302899972186,
+                "median": 0.13442106500042428,
+                "min": 0.0585217610005202,
+                "n": 20
+              }
+            }
+          },
+          "verdicts": {
+            "format": {
+              "computed": "hold",
+              "diff": -0.06666666666666667,
+              "diff_ci95": [
+                -0.16666666666666666,
+                0.0
+              ],
+              "final": "hold",
+              "new_pick": false,
+              "reasons": [
+                "not_better"
+              ]
+            },
+            "general": {
+              "computed": "hold",
+              "diff": -0.185,
+              "diff_ci95": [
+                -0.24,
+                -0.13
+              ],
+              "final": "hold",
+              "new_pick": false,
+              "reasons": [
+                "not_better"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "envelope": "Apple M4 Max 36 GB unified (GPU limit raised to 32 GB)",
+      "id": "36gb-unified",
+      "judge": [],
+      "name": "36 GB unified",
+      "pick_status": {
+        "format": "re-measured",
+        "general": "re-measured",
+        "grounding": "re-measured",
+        "longctx": "re-measured",
+        "structured": "saturated"
+      },
+      "runs": [
+        {
+          "bundle_path": "results/2026-12-21/runs/20261219T090732Z-phaimodellab-phai-a1-35b-1m-gguf-dae8228c",
+          "bundle_sha256": "4523b07624cd053e5de342262ec26a8791c44b06574471beb32cd9abadc151ca",
+          "eligible": true,
+          "fit": {
+            "kv_cache_dtype": null,
+            "kv_capacity_tokens": null,
+            "kv_fraction_at_max": null,
+            "max_context_passed": 131072,
+            "server_context": 131072
+          },
+          "ineligible_reasons": [],
+          "memory": {},
+          "model": {
+            "label": "PhaiModelLab Phai A1 35B 1M GGUF",
+            "license": "Apache-2.0",
+            "quant": "Q4_K_M",
+            "runtime": "llamacpp",
+            "source_url": "https://huggingface.co/bartowski/PhaiModelLab_Phai-A1-35B-1M-GGUF",
+            "weights": "hf:bartowski/PhaiModelLab_Phai-A1-35B-1M-GGUF@7aee279dbb50c38b4ee7b024712764ddb4be5424"
+          },
+          "pick_tracks": [
+            "format"
+          ],
+          "quality": {
+            "tracks": {
+              "format": {
+                "score": 0.9666666666666667,
+                "suites": [
+                  {
+                    "accuracy": 0.9666666666666667,
+                    "ci95": [
+                      0.8332924860304112,
+                      0.9940915620051425
+                    ],
+                    "hash": "6c24304f5a30db56e9bb058c7a65efef434e8de3adfbd295ddf54b4a7321418b",
+                    "key": "format/exact-reply",
+                    "n": 30,
+                    "passed": 29,
+                    "version": 2
+                  }
+                ]
+              },
+              "general": {
+                "score": 0.865,
+                "suites": [
+                  {
+                    "accuracy": 0.98,
+                    "ci95": [
+                      0.9299868370580063,
+                      0.9944981477650318
+                    ],
+                    "hash": "d4ec1bc3a8d9e923b4ea9c5c93d38408dacea29ef122ec9a282e0c580e73d2cf",
+                    "key": "general/gsm8k",
+                    "n": 100,
+                    "passed": 98,
+                    "version": 1
+                  },
+                  {
+                    "accuracy": 0.75,
+                    "ci95": [
+                      0.6569535362992417,
+                      0.8245490599627573
+                    ],
+                    "hash": "12bd8b43e444548de4682745d6bd30d6ee9625a7bbe0c0930620a6b08d9ca7d5",
+                    "key": "general/ifeval",
+                    "n": 100,
+                    "passed": 75,
+                    "version": 1
+                  },
+                  {
+                    "accuracy": null,
+                    "ci95": null,
+                    "hash": "bd3b526afc44cef56caf574f6e5f2267e4f266448a7f1338535274146f628d62",
+                    "key": "general/open-ended",
+                    "n": 20,
+                    "passed": null,
+                    "version": 1
+                  }
+                ]
+              },
+              "grounding": {
+                "score": 1.0,
+                "suites": [
+                  {
+                    "accuracy": 1.0,
+                    "ci95": [
+                      0.9123754607496077,
+                      1.0
+                    ],
+                    "hash": "391f19a5c5e85e1937355ffba0cb3aff2292fcd8dd46ea6fac5d7f807c844e68",
+                    "key": "grounding/context-only",
+                    "n": 40,
+                    "passed": 40,
+                    "version": 2
+                  }
+                ]
+              },
+              "longctx": {
+                "score": 0.9629629629629629,
+                "suites": [
+                  {
+                    "accuracy": 0.9629629629629629,
+                    "ci95": [
+                      0.8171614606584348,
+                      0.9934320234669025
+                    ],
+                    "hash": "088d1c665dd04cc80bd77e4863ebc97cdc33a326ad8fd4aae8c3e39a20614ea7",
+                    "key": "longctx/needle",
+                    "n": 27,
+                    "passed": 26,
+                    "version": 2
+                  }
+                ]
+              },
+              "structured": {
+                "score": 1.0,
+                "suites": [
+                  {
+                    "accuracy": 1.0,
+                    "ci95": [
+                      0.8864829086095221,
+                      1.0
+                    ],
+                    "extractable_accuracy": 1.0,
+                    "extractable_ci95": [
+                      0.8864829086095221,
+                      1.0
+                    ],
+                    "hash": "77d499ef0fa8d7b8b903d3afb89f429a9a6060b94ed15128c1f1c7ee41f23bcd",
+                    "key": "structured/json",
+                    "n": 30,
+                    "passed": 30,
+                    "version": 2
+                  }
+                ]
+              }
+            }
+          },
+          "role": "pick",
+          "run_id": "20261219T090732Z-phaimodellab-phai-a1-35b-1m-gguf-dae8228c",
+          "speed": {
+            "long@1": {
+              "aggregate_tps": {
+                "max": 42.6600173347122,
+                "median": 42.46213600044714,
+                "min": 41.02708886243692,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 73.09118256202679,
+                "median": 71.94092466245769,
+                "min": 71.71699966608675,
+                "n": 5
+              },
+              "prefill_tps": {
+                "max": 939.3951841154604,
+                "median": 933.1819363054861,
+                "min": 847.3322868799418,
+                "n": 5
+              },
+              "ttft_s": {
+                "max": 2.7509868750348687,
+                "median": 2.4732583328150213,
+                "min": 2.459028999786824,
+                "n": 5
+              }
+            },
+            "long@4": {
+              "aggregate_tps": {
+                "max": 62.46694946691864,
+                "median": 61.780200858761106,
+                "min": 59.53656871778346,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 35.44575269255124,
+                "median": 32.865120298126136,
+                "min": 23.76846458422705,
+                "n": 20
+              },
+              "prefill_tps": {
+                "max": 383.68723597468903,
+                "median": 264.3652775105529,
+                "min": 233.02315924701668,
+                "n": 20
+              },
+              "ttft_s": {
+                "max": 9.891720666084439,
+                "median": 8.744420999893919,
+                "min": 6.059623000212014,
+                "n": 20
+              }
+            },
+            "short@1": {
+              "aggregate_tps": {
+                "max": 64.85090877569449,
+                "median": 63.92280988082381,
+                "min": 61.63069028028178,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 72.00104274752258,
+                "median": 69.51065025886601,
+                "min": 68.78681801872997,
+                "n": 5
+              },
+              "prefill_tps": {
+                "max": 570.6234555251947,
+                "median": 523.9741990080516,
+                "min": 253.20207006824506,
+                "n": 5
+              },
+              "ttft_s": {
+                "max": 0.6121592922136188,
+                "median": 0.2977245831862092,
+                "min": 0.2768901251256466,
+                "n": 5
+              }
+            },
+            "short@4": {
+              "aggregate_tps": {
+                "max": 130.01870494654293,
+                "median": 122.906539825879,
+                "min": 122.22919128365635,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 37.52981964999051,
+                "median": 36.882929309017534,
+                "min": 36.1304344793366,
+                "n": 20
+              },
+              "prefill_tps": {
+                "max": 188.33881008195104,
+                "median": 105.6502778869926,
+                "min": 99.33172458960695,
+                "n": 20
+              },
+              "ttft_s": {
+                "max": 1.5357127501629293,
+                "median": 1.4613546249456704,
+                "min": 0.8218403328210115,
+                "n": 20
+              }
+            }
+          },
+          "verdicts": {
+            "general": {
+              "computed": "hold",
+              "diff": -0.075,
+              "diff_ci95": [
+                -0.12000000000000001,
+                -0.03
+              ],
+              "final": "hold",
+              "new_pick": false,
+              "reasons": [
+                "not_better"
+              ]
+            },
+            "grounding": {
+              "computed": "hold",
+              "diff": 0.0,
+              "diff_ci95": [
+                0.0,
+                0.0
+              ],
+              "final": "hold",
+              "new_pick": false,
+              "reasons": [
+                "not_better"
+              ]
+            },
+            "longctx": {
+              "computed": "watch",
+              "diff": 0.07407407407407407,
+              "diff_ci95": [
+                0.0,
+                0.18518518518518517
+              ],
+              "final": "watch",
+              "new_pick": false,
+              "reasons": [
+                "ci_includes_zero"
+              ]
+            }
+          }
+        },
+        {
+          "bundle_path": "results/2026-12-21/runs/20261219T101508Z-gemma-4-12b-it-gguf-c9df737d",
+          "bundle_sha256": "f789d73d185e896c9157f6fc9a95d954542c8ed8ffba2bb89f6479547ba698b3",
+          "eligible": true,
+          "fit": {
+            "kv_cache_dtype": null,
+            "kv_capacity_tokens": null,
+            "kv_fraction_at_max": null,
+            "max_context_passed": 131072,
+            "server_context": 131072
+          },
+          "ineligible_reasons": [],
+          "memory": {},
+          "model": {
+            "label": "Gemma 4 12B IT GGUF",
+            "license": "Apache-2.0",
+            "quant": "Q4_K_M",
+            "runtime": "llamacpp",
+            "source_url": "https://huggingface.co/bartowski/gemma-4-12B-it-GGUF",
+            "weights": "hf:bartowski/gemma-4-12B-it-GGUF@2ae7d41be21ca62de00a2d320ee9cec50daa3aa6"
+          },
+          "pick_tracks": [
+            "general"
+          ],
+          "quality": {
+            "tracks": {
+              "format": {
+                "score": 0.9333333333333333,
+                "suites": [
+                  {
+                    "accuracy": 0.9333333333333333,
+                    "ci95": [
+                      0.7867618227892791,
+                      0.9815233646723066
+                    ],
+                    "hash": "6c24304f5a30db56e9bb058c7a65efef434e8de3adfbd295ddf54b4a7321418b",
+                    "key": "format/exact-reply",
+                    "n": 30,
+                    "passed": 28,
+                    "version": 2
+                  }
+                ]
+              },
+              "general": {
+                "score": 0.94,
+                "suites": [
+                  {
+                    "accuracy": 0.98,
+                    "ci95": [
+                      0.9299868370580063,
+                      0.9944981477650318
+                    ],
+                    "hash": "d4ec1bc3a8d9e923b4ea9c5c93d38408dacea29ef122ec9a282e0c580e73d2cf",
+                    "key": "general/gsm8k",
+                    "n": 100,
+                    "passed": 98,
+                    "version": 1
+                  },
+                  {
+                    "accuracy": 0.9,
+                    "ci95": [
+                      0.8256326956323347,
+                      0.9447714583868639
+                    ],
+                    "hash": "12bd8b43e444548de4682745d6bd30d6ee9625a7bbe0c0930620a6b08d9ca7d5",
+                    "key": "general/ifeval",
+                    "n": 100,
+                    "passed": 90,
+                    "version": 1
+                  },
+                  {
+                    "accuracy": null,
+                    "ci95": null,
+                    "hash": "bd3b526afc44cef56caf574f6e5f2267e4f266448a7f1338535274146f628d62",
+                    "key": "general/open-ended",
+                    "n": 20,
+                    "passed": null,
+                    "version": 1
+                  }
+                ]
+              },
+              "grounding": {
+                "score": 0.95,
+                "suites": [
+                  {
+                    "accuracy": 0.95,
+                    "ci95": [
+                      0.834958291820748,
+                      0.9861796228538989
+                    ],
+                    "hash": "391f19a5c5e85e1937355ffba0cb3aff2292fcd8dd46ea6fac5d7f807c844e68",
+                    "key": "grounding/context-only",
+                    "n": 40,
+                    "passed": 38,
+                    "version": 2
+                  }
+                ]
+              },
+              "longctx": {
+                "score": 0.7407407407407407,
+                "suites": [
+                  {
+                    "accuracy": 0.7407407407407407,
+                    "ci95": [
+                      0.553210695973843,
+                      0.8682979157713322
+                    ],
+                    "hash": "088d1c665dd04cc80bd77e4863ebc97cdc33a326ad8fd4aae8c3e39a20614ea7",
+                    "key": "longctx/needle",
+                    "n": 27,
+                    "passed": 20,
+                    "version": 2
+                  }
+                ]
+              },
+              "structured": {
+                "score": 1.0,
+                "suites": [
+                  {
+                    "accuracy": 1.0,
+                    "ci95": [
+                      0.8864829086095221,
+                      1.0
+                    ],
+                    "extractable_accuracy": 1.0,
+                    "extractable_ci95": [
+                      0.8864829086095221,
+                      1.0
+                    ],
+                    "hash": "77d499ef0fa8d7b8b903d3afb89f429a9a6060b94ed15128c1f1c7ee41f23bcd",
+                    "key": "structured/json",
+                    "n": 30,
+                    "passed": 30,
+                    "version": 2
+                  }
+                ]
+              }
+            }
+          },
+          "role": "pick",
+          "run_id": "20261219T101508Z-gemma-4-12b-it-gguf-c9df737d",
+          "speed": {
+            "long@1": {
+              "aggregate_tps": {
+                "max": 16.96992756844536,
+                "median": 16.850881717790855,
+                "min": 16.836326083739493,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 30.90419103589545,
+                "median": 30.743794104743262,
+                "min": 30.578393611588428,
+                "n": 5
+              },
+              "prefill_tps": {
+                "max": 336.2499750912105,
+                "median": 333.4363562365605,
+                "min": 330.42221615992975,
+                "n": 5
+              },
+              "ttft_s": {
+                "max": 6.900262417271733,
+                "median": 6.865995916072279,
+                "min": 6.826403541024774,
+                "n": 5
+              }
+            },
+            "long@4": {
+              "aggregate_tps": {
+                "max": 25.25992003962956,
+                "median": 24.798356121803867,
+                "min": 24.755275327270887,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 18.39828460350229,
+                "median": 16.21642042504411,
+                "min": 10.68016235222733,
+                "n": 20
+              },
+              "prefill_tps": {
+                "max": 135.71592407356954,
+                "median": 89.87928304194647,
+                "min": 83.81830149338697,
+                "n": 20
+              },
+              "ttft_s": {
+                "max": 27.285210500005633,
+                "median": 25.502994311973453,
+                "min": 16.94716383283958,
+                "n": 20
+              }
+            },
+            "short@1": {
+              "aggregate_tps": {
+                "max": 28.42207456249811,
+                "median": 27.95737519381065,
+                "min": 27.631923633990358,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 30.625686683331566,
+                "median": 30.104081023973205,
+                "min": 29.741022465403177,
+                "n": 5
+              },
+              "prefill_tps": {
+                "max": 231.74220793577652,
+                "median": 227.34415848173452,
+                "min": 220.0887713438176,
+                "n": 5
+              },
+              "ttft_s": {
+                "max": 0.6963429162278771,
+                "median": 0.686184334103018,
+                "min": 0.6731617921032012,
+                "n": 5
+              }
+            },
+            "short@4": {
+              "aggregate_tps": {
+                "max": 72.70960721031445,
+                "median": 72.55672041488393,
+                "min": 72.21156458161701,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 21.21181328681778,
+                "median": 21.137752591874637,
+                "min": 21.00054286444198,
+                "n": 20
+              },
+              "prefill_tps": {
+                "max": 79.38950325240185,
+                "median": 75.71392714455443,
+                "min": 74.48505256878327,
+                "n": 20
+              },
+              "ttft_s": {
+                "max": 2.072223958093673,
+                "median": 2.040184167213738,
+                "min": 1.9523991667665541,
+                "n": 20
+              }
+            }
+          },
+          "verdicts": {
+            "format": {
+              "computed": "hold",
+              "diff": -0.03333333333333333,
+              "diff_ci95": [
+                -0.13333333333333333,
+                0.06666666666666667
+              ],
+              "final": "hold",
+              "new_pick": false,
+              "reasons": [
+                "not_better",
+                "slower_than_ratio"
+              ]
+            },
+            "grounding": {
+              "computed": "hold",
+              "diff": -0.05,
+              "diff_ci95": [
+                -0.125,
+                0.0
+              ],
+              "final": "hold",
+              "new_pick": false,
+              "reasons": [
+                "not_better",
+                "slower_than_ratio"
+              ]
+            },
+            "longctx": {
+              "computed": "hold",
+              "diff": -0.14814814814814814,
+              "diff_ci95": [
+                -0.2962962962962963,
+                -0.037037037037037035
+              ],
+              "final": "hold",
+              "new_pick": false,
+              "reasons": [
+                "not_better",
+                "slower_than_ratio"
+              ]
+            }
+          }
+        },
+        {
+          "bundle_path": "results/2026-12-21/runs/20261219T120941Z-qwen3-6-35b-a3b-gguf-274ba775",
+          "bundle_sha256": "f00eb68f38591a9fdf4624d27b99d3d721814cedbbf7184cca61353f26120fbc",
+          "eligible": true,
+          "fit": {
+            "kv_cache_dtype": null,
+            "kv_capacity_tokens": null,
+            "kv_fraction_at_max": null,
+            "max_context_passed": 131072,
+            "server_context": 131072
+          },
+          "ineligible_reasons": [],
+          "memory": {},
+          "model": {
+            "label": "Qwen3.6 35B A3B GGUF",
+            "license": "Apache-2.0",
+            "quant": "Q4_K_M",
+            "runtime": "llamacpp",
+            "source_url": "https://huggingface.co/ggml-org/Qwen3.6-35B-A3B-GGUF",
+            "weights": "hf:ggml-org/Qwen3.6-35B-A3B-GGUF@7878dc9a905c7c9379e5e8d6a1aa9affdd6839c5"
+          },
+          "pick_tracks": [
+            "grounding",
+            "longctx"
+          ],
+          "quality": {
+            "tracks": {
+              "format": {
+                "score": 0.9,
+                "suites": [
+                  {
+                    "accuracy": 0.9,
+                    "ci95": [
+                      0.7437855868473339,
+                      0.9654007400402839
+                    ],
+                    "hash": "6c24304f5a30db56e9bb058c7a65efef434e8de3adfbd295ddf54b4a7321418b",
+                    "key": "format/exact-reply",
+                    "n": 30,
+                    "passed": 27,
+                    "version": 2
+                  }
+                ]
+              },
+              "general": {
+                "score": 0.88,
+                "suites": [
+                  {
+                    "accuracy": 0.99,
+                    "ci95": [
+                      0.9455124752390653,
+                      0.9982326134344526
+                    ],
+                    "hash": "d4ec1bc3a8d9e923b4ea9c5c93d38408dacea29ef122ec9a282e0c580e73d2cf",
+                    "key": "general/gsm8k",
+                    "n": 100,
+                    "passed": 99,
+                    "version": 1
+                  },
+                  {
+                    "accuracy": 0.77,
+                    "ci95": [
+                      0.6784543514317231,
+                      0.841568452531236
+                    ],
+                    "hash": "12bd8b43e444548de4682745d6bd30d6ee9625a7bbe0c0930620a6b08d9ca7d5",
+                    "key": "general/ifeval",
+                    "n": 100,
+                    "passed": 77,
+                    "version": 1
+                  },
+                  {
+                    "accuracy": null,
+                    "ci95": null,
+                    "hash": "bd3b526afc44cef56caf574f6e5f2267e4f266448a7f1338535274146f628d62",
+                    "key": "general/open-ended",
+                    "n": 20,
+                    "passed": null,
+                    "version": 1
+                  }
+                ]
+              },
+              "grounding": {
+                "score": 1.0,
+                "suites": [
+                  {
+                    "accuracy": 1.0,
+                    "ci95": [
+                      0.9123754607496077,
+                      1.0
+                    ],
+                    "hash": "391f19a5c5e85e1937355ffba0cb3aff2292fcd8dd46ea6fac5d7f807c844e68",
+                    "key": "grounding/context-only",
+                    "n": 40,
+                    "passed": 40,
+                    "version": 2
+                  }
+                ]
+              },
+              "longctx": {
+                "score": 0.8888888888888888,
+                "suites": [
+                  {
+                    "accuracy": 0.8888888888888888,
+                    "ci95": [
+                      0.7194181745602705,
+                      0.9614803521050127
+                    ],
+                    "hash": "088d1c665dd04cc80bd77e4863ebc97cdc33a326ad8fd4aae8c3e39a20614ea7",
+                    "key": "longctx/needle",
+                    "n": 27,
+                    "passed": 24,
+                    "version": 2
+                  }
+                ]
+              },
+              "structured": {
+                "score": 0.9666666666666667,
+                "suites": [
+                  {
+                    "accuracy": 0.9666666666666667,
+                    "ci95": [
+                      0.8332924860304112,
+                      0.9940915620051425
+                    ],
+                    "extractable_accuracy": 0.9666666666666667,
+                    "extractable_ci95": [
+                      0.8332924860304112,
+                      0.9940915620051425
+                    ],
+                    "hash": "77d499ef0fa8d7b8b903d3afb89f429a9a6060b94ed15128c1f1c7ee41f23bcd",
+                    "key": "structured/json",
+                    "n": 30,
+                    "passed": 29,
+                    "version": 2
+                  }
+                ]
+              }
+            }
+          },
+          "role": "pick",
+          "run_id": "20261219T120941Z-qwen3-6-35b-a3b-gguf-274ba775",
+          "speed": {
+            "long@1": {
+              "aggregate_tps": {
+                "max": 44.58551774476706,
+                "median": 44.16742961426236,
+                "min": 42.48788032123435,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 75.31087425033093,
+                "median": 74.79121702190267,
+                "min": 74.4144956065833,
+                "n": 5
+              },
+              "prefill_tps": {
+                "max": 997.8302415241877,
+                "median": 976.6889196016306,
+                "min": 885.846844174268,
+                "n": 5
+              },
+              "ttft_s": {
+                "max": 2.6392824170179665,
+                "median": 2.3866350413300097,
+                "min": 2.3150230408646166,
+                "n": 5
+              }
+            },
+            "long@4": {
+              "aggregate_tps": {
+                "max": 64.51884882009618,
+                "median": 63.92179950468071,
+                "min": 62.10825250058658,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 37.09689787816493,
+                "median": 33.87421028450642,
+                "min": 24.578538013917072,
+                "n": 20
+              },
+              "prefill_tps": {
+                "max": 394.88856849348906,
+                "median": 273.51554600370764,
+                "min": 240.3160129491053,
+                "n": 20
+              },
+              "ttft_s": {
+                "max": 9.60818204190582,
+                "median": 8.432792666601017,
+                "min": 5.872542750090361,
+                "n": 20
+              }
+            },
+            "short@1": {
+              "aggregate_tps": {
+                "max": 69.69416342841427,
+                "median": 67.84957272487978,
+                "min": 66.97179089313548,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 76.77178169116938,
+                "median": 75.65196698678619,
+                "min": 74.6420711309364,
+                "n": 5
+              },
+              "prefill_tps": {
+                "max": 607.269818995835,
+                "median": 361.34552089208296,
+                "min": 348.1479527680466,
+                "n": 5
+              },
+              "ttft_s": {
+                "max": 0.4538300419226289,
+                "median": 0.4178825840353966,
+                "min": 0.25688745779916644,
+                "n": 5
+              }
+            },
+            "short@4": {
+              "aggregate_tps": {
+                "max": 137.84421805766863,
+                "median": 133.0664734036665,
+                "min": 130.0432276830115,
+                "n": 5
+              },
+              "decode_tps": {
+                "max": 39.07053844709011,
+                "median": 38.97645681481516,
+                "min": 38.33704497876367,
+                "n": 20
+              },
+              "prefill_tps": {
+                "max": 203.02019462640774,
+                "median": 134.79793218068204,
+                "min": 113.06074439933421,
+                "n": 20
+              },
+              "ttft_s": {
+                "max": 1.3468718333169818,
+                "median": 1.1412352710030973,
+                "min": 0.7733220839872956,
+                "n": 20
+              }
+            }
+          },
+          "verdicts": {
+            "format": {
+              "computed": "hold",
+              "diff": -0.06666666666666667,
+              "diff_ci95": [
+                -0.2,
+                0.06666666666666667
+              ],
+              "final": "hold",
+              "new_pick": false,
+              "reasons": [
+                "not_better"
+              ]
+            },
+            "general": {
+              "computed": "hold",
+              "diff": -0.060000000000000005,
+              "diff_ci95": [
+                -0.105,
+                -0.015000000000000001
+              ],
+              "final": "hold",
+              "new_pick": false,
+              "reasons": [
+                "not_better"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "week": "2026-12-21"
+}
