@@ -19,7 +19,9 @@ on the Apple Silicon tier, with every layer on the GPU. Models on different engi
 same pick. Every result names its engine, and its bundle records the engine's version. Every engine
 keeps its KV cache unquantized, at 16-bit precision (vLLM at the model's own FP16 or BF16, ExLlamaV3
 at FP16, llama.cpp at its default F16), so differences come from the model and its quantization, not
-cache settings. We run only pinned upstream engine releases; for llama.cpp, the build that a stable
+cache settings. Each model thinks, or doesn&#x27;t, as its own chat template sets by default, on every
+engine; the bundle records the server&#x27;s setting as <code>model.thinking</code> (older bundles
+don&#x27;t state it). We run only pinned upstream engine releases; for llama.cpp, the build that a stable
 release points to.</p>
 
 <h2>Rules v1</h2>

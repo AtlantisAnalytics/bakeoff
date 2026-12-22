@@ -8,6 +8,10 @@ from pathlib import Path
 from typing import Any
 
 RUNTIMES = ("vllm", "llamacpp", "ollama", "mlx", "exllamav3", "other")
+# How the server was told to handle a model's thinking. "on" and "off" force it, "auto" leaves it to
+# the server (llama-server's own default: on for any chat template that can think), and "template"
+# means the server was told nothing and renders the template's own default (vLLM, TabbyAPI).
+THINKING = ("on", "off", "auto", "template")
 
 
 class ConfigError(Exception):
@@ -35,6 +39,8 @@ class ModelConfig:
     envelope: str = ""
     # How the model is split across GPUs, e.g. "tp=2" or "pp=3"; empty for one GPU.
     parallel: str = ""
+    # The server's thinking setting, one of THINKING; empty when not stated.
+    thinking: str = ""
 
 
 @dataclass(frozen=True)
@@ -152,6 +158,11 @@ def load_config(path: Path, overrides: list[str] = []) -> RunConfig:  # noqa: B0
         raise ConfigError(
             f"model.runtime {built['model'].runtime!r} is not allowed; use one of: "
             f"{', '.join(RUNTIMES)}"
+        )
+    if built["model"].thinking not in ("", *THINKING):
+        raise ConfigError(
+            f"model.thinking {built['model'].thinking!r} is not allowed; use one of: "
+            f"{', '.join(THINKING)}"
         )
     _check_ranges(built)
     return RunConfig(**built)
