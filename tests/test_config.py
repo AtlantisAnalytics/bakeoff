@@ -50,6 +50,19 @@ def test_bad_runtime_raises(tmp_path):
     assert "tgi" in str(ei.value)
 
 
+@pytest.mark.parametrize("value", ["", "on", "off", "auto", "template"])
+def test_thinking_values(tmp_path, value):
+    p = write(tmp_path)
+    assert load_config(p).model.thinking == ""
+    assert load_config(p, [f'model.thinking="{value}"']).model.thinking == value
+
+
+def test_bad_thinking_raises(tmp_path):
+    p = write(tmp_path)
+    with pytest.raises(ConfigError, match="model.thinking 'enabled' is not allowed"):
+        load_config(p, ['model.thinking="enabled"'])
+
+
 def test_unknown_key_raises(tmp_path):
     with pytest.raises(ConfigError, match="bogus"):
         load_config(write(tmp_path, MINIMAL + "bogus = 1\n"))

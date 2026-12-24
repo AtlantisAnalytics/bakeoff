@@ -507,6 +507,7 @@ def capture_env(
             "quant": field((model.quant or None) if model else None, "operator"),
             "envelope": field((model.envelope or None) if model else None, "operator"),
             "parallel": field((model.parallel or None) if model else None, "operator"),
+            "thinking": field((model.thinking or None) if model else None, "operator"),
         },
         "harness": {
             "version": field(__version__, "measured"),

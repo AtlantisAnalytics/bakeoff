@@ -120,6 +120,7 @@ weights = "hf:example-org/Example-14B-Instruct-AWQ@<revision>"
 quant = "awq-int4"
 runtime = "vllm"                  # vllm | llamacpp | ollama | mlx | other
 envelope = "1x RTX 3090 Ti 24 GB" # hardware by its envelope only
+thinking = "template"             # on | off | auto | template
 
 [quality]
 suites = ["general", "format", "structured", "grounding", "longctx"]
@@ -132,6 +133,12 @@ warmup = 1
 [fit]
 steps = [4096, 8192, 16384, 32768, 65536, 131072]
 ```
+
+`thinking` records how the server was told to handle a model's thinking, which can change every score.
+`on` and `off` mean it was forced (`llama-server --reasoning on|off`). `auto` is llama-server's own
+default, on for any chat template that can think. `template` means the server was told nothing and uses the
+template's own default, as vLLM and TabbyAPI do. To reproduce a run, start the server the same way. The
+harness records the setting and never sends one itself; bundles from before the field don't state it.
 
 - `bakeoff run CONFIG [--only quality|speed|fit] [--suite PATH] [--set key=value] [--out DIR]` writes a
   hashed bundle to `runs/<id>/` and exits 0 only when the run is complete.

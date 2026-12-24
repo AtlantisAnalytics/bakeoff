@@ -11,6 +11,7 @@ weights_file = ""                        # e.g. the GGUF filename
 quant = "awq-int4"
 runtime = "vllm"                         # vllm | llamacpp | ollama | mlx | other
 envelope = "1x RTX 3090 Ti 24 GB"
+thinking = "template"                    # how the server handles thinking: on | off | auto | template
 
 [quality]
 suites = ["general", "format", "structured", "grounding", "longctx"]

@@ -46,6 +46,7 @@ CFG = RunConfig(
         runtime="ollama",
         envelope="8k",
         parallel="tp=2",
+        thinking="off",
     ),
     quality=QualityConfig(),
     speed=SpeedConfig(),
@@ -289,6 +290,7 @@ def test_operator_fields():
         "quant": "Q4_K_M",
         "envelope": "8k",
         "parallel": "tp=2",
+        "thinking": "off",
     }.items():
         assert env["model"][k] == {"value": v, "source": "operator"}
     assert env["runtime"]["name"] == {"value": "ollama", "source": "operator"}
