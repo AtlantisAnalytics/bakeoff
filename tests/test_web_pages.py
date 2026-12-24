@@ -1,4 +1,5 @@
 import copy
+import html
 
 import pytest
 from htmlcheck import assert_balanced
@@ -236,6 +237,26 @@ def test_judge_info_only(doc):
     h = week_page(doc, SITE)
     assert "Judge: 12 wins, 3 ties, 5 losses" in h
     assert "r-ctrl" in h and "r-cand" in h
+
+
+def test_a_judge_without_verdicts_says_so(doc):
+    d = copy.deepcopy(doc)
+    d["tiers"][0]["judge"][0].update(wins=0, ties=0, losses=0, errors=10)
+    h = html.unescape(week_page(d, SITE))
+    cand, ctrl = (run_of(d, r)["model"]["label"] for r in ("r-cand", "r-ctrl"))
+    assert f"The judge gave no verdict on {cand} vs {ctrl}: 10 of its calls failed" in h
+    assert "0 wins" not in h
+    d["tiers"][0]["judge"][0]["errors"] = 1
+    assert "1 of its calls failed" in week_page(d, SITE)
+
+
+def test_judge_lines_name_the_quant_only_when_a_model_ran_at_several(doc):
+    d = copy.deepcopy(doc)
+    cand, slow = run_of(d, "r-cand")["model"], run_of(d, "r-slow")["model"]
+    cand["quant"] = "Q4_K_M"
+    assert f"losses vs {cand['label']} (" in html.unescape(week_page(d, SITE))
+    slow.update(label=cand["label"], quant="Q6_K")
+    assert f"losses vs {cand['label']} Q4_K_M (" in html.unescape(week_page(d, SITE))
 
 
 def test_no_form_on_week_page_without_action(doc):

@@ -415,6 +415,28 @@ def _misfit_item(r: dict, site: SiteConfig, pick_tracks: list[str]) -> str:
     )
 
 
+def _judge_item(j: dict, runs: list[dict]) -> str:
+    """One judge record. A model that ran at several quants this week is named with its quant."""
+    labels = [r["model"]["label"] for r in runs]
+    name = {}
+    for r in runs:
+        m = r["model"]
+        several = labels.count(m["label"]) > 1 and m.get("quant")
+        name[r["run_id"]] = f"{m['label']} {m['quant']}" if several else m["label"]
+    a, b = _e(name.get(j["a"], j["a"])), _e(name.get(j["b"], j["b"]))
+    if not (j["wins"] or j["ties"] or j["losses"]):
+        why = f": {_e(j['errors'])} of its calls failed" if j["errors"] else ""
+        return (
+            f"<li>The judge gave no verdict on {b} vs {a}{why} "
+            f"(judge model {_e(j['judge_model'])}). Information only.</li>"
+        )
+    return (
+        f"<li>Judge: {_e(j['wins'])} wins, {_e(j['ties'])} ties, {_e(j['losses'])} losses vs {b} "
+        f"(record for {a}; judge model {_e(j['judge_model'])}, {_e(j['errors'])} errors). "
+        "Information only.</li>"
+    )
+
+
 def _tier_section(tier: dict, site: SiteConfig, picks: dict, week: str) -> str:
     runs = tier["runs"]
     status = tier.get("pick_status", {})
@@ -449,12 +471,7 @@ def _tier_section(tier: dict, site: SiteConfig, picks: dict, week: str) -> str:
         )
         out.append(f'<ul class="flat">{items}</ul>')
     if tier.get("judge"):
-        items = "".join(
-            f"<li>Judge: {_e(j['wins'])} wins, {_e(j['ties'])} ties, {_e(j['losses'])} losses vs "
-            f"{_e(label_of.get(j['b'], j['b']))} (record for {_e(label_of.get(j['a'], j['a']))}; "
-            f"judge model {_e(j['judge_model'])}, {_e(j['errors'])} errors). Information only.</li>"
-            for j in tier["judge"]
-        )
+        items = "".join(_judge_item(j, runs) for j in tier["judge"])
         out.append(f'<h3>Judge results</h3><ul class="flat">{items}</ul>')
     out.append("</section>")
     return "\n".join(p for p in out if p)
