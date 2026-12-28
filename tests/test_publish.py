@@ -883,9 +883,17 @@ def test_a_new_tier_with_no_earlier_picks_publishes(root):
     assert (root / "results" / W1 / "week.json").read_bytes() == before
 
 
+def _mark_48gb_coming(root):
+    path = root / "tiers.toml"
+    own = 'id = "48gb"\n'
+    text = path.read_text(encoding="utf-8")
+    assert text.count(own) == 1
+    path.write_text(text.replace(own, own + "coming = true\n"), encoding="utf-8")
+
+
 def test_a_coming_tier_with_runs_is_not_recorded_as_coming(root):
     # tiers.toml still marks 48gb coming, but this week has a 48gb run.
-    assert 'id = "48gb"' in (root / "tiers.toml").read_text(encoding="utf-8")
+    _mark_48gb_coming(root)
     assert load_tiers(root / "tiers.toml")["48gb"].coming is True
     big = bundle(root, "big", 6, envelope="4× RTX 3060 12 GB (tensor parallel)")
     run(week_toml(root, [(big, "48gb")]), root)
@@ -901,6 +909,7 @@ def test_a_coming_tier_with_runs_is_not_recorded_as_coming(root):
 
 
 def test_a_week_with_no_48gb_runs_shows_the_tier_as_coming(root):
+    _mark_48gb_coming(root)
     run(week_toml(root, [(bundle(root, "base", 6), "24gb")]), root)
     doc = doc_of(root)
     tier = next(t for t in doc["tiers"] if t["id"] == "48gb")

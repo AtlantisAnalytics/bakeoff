@@ -104,7 +104,8 @@ a mixture-of-experts model that uses 12B parameters per token, in turboderp&#x27
 EXL3 quantization (34.2&nbsp;GiB). It ran in tensor parallel over all four cards, text only, with a
 128K context.</p>
 <p><strong>This run used a newer engine than the weekly runs:</strong> ExLlamaV3 1.6.7, served by
-TabbyAPI, because this quantization needs ExLlamaV3 1.6.5 or later; the weekly runs pin 1.6.3. Like
+TabbyAPI, because this quantization needs ExLlamaV3 1.6.5 or later; the weekly runs were on
+1.6.3 at the time. Like
 everything on this page, it is an exploration and never changes a pick.</p>
 <p>It ran the weekly tests in full. Quality: 86.5% on the general track (GSM8K 98%, IFEval 75%, with
 11 IFEval answers cut off at the 4096-token cap, which count as misses), 100% on long context,

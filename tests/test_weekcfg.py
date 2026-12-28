@@ -45,8 +45,8 @@ def write(tmp_path, text, name="week.toml"):
 def test_shipped_files_load(tiers):
     assert list(tiers) == ["12gb", "24gb", "36gb-unified", "48gb"]
     assert tiers["12gb"].envelope == "1× RTX 3060 12 GB"
-    # Mac live 2026-11-16; 48gb is coming until its first week
-    assert [t.id for t in tiers.values() if t.coming] == ["48gb"]
+    # Mac live 2026-11-16, 48gb live 2026-12-28
+    assert [t.id for t in tiers.values() if t.coming] == []
     site = load_site(ROOT / "site.toml")
     assert site.launched is True  # launched at M5, 2026-11-02
     assert site.base_url == "https://bakeoff.si"
