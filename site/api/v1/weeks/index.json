@@ -1,5 +1,11 @@
 [
   {
+    "published_at": "2026-12-28T15:00:00Z",
+    "revision": 1,
+    "url": "https://bakeoff.si/api/v1/weeks/2026-12-28.json",
+    "week": "2026-12-28"
+  },
+  {
     "published_at": "2026-12-21T15:00:00Z",
     "revision": 1,
     "url": "https://bakeoff.si/api/v1/weeks/2026-12-21.json",

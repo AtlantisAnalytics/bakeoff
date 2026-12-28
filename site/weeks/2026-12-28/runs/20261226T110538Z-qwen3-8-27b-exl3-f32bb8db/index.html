@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fefefe">
+<title>bakeoff.si, raw bundle 20261226T110538Z-qwen3-8-27b-exl3-f32bb8db</title>
+<meta name="description" content="Weekly open-model bake-offs on consumer GPUs. Open method, open data.">
+<link rel="canonical" href="https://bakeoff.si/weeks/2026-12-28/runs/20261226T110538Z-qwen3-8-27b-exl3-f32bb8db/">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bakeoff.si/weeks/2026-12-28/runs/20261226T110538Z-qwen3-8-27b-exl3-f32bb8db/">
+<meta property="og:title" content="bakeoff.si, raw bundle 20261226T110538Z-qwen3-8-27b-exl3-f32bb8db">
+<meta property="og:description" content="Weekly open-model bake-offs on consumer GPUs. Open method, open data.">
+<meta property="og:image" content="https://bakeoff.si/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="site-header"><a href="/"><img src="/logo.webp" width="440" height="360" alt="bakeoff.si"></a></div>
+<main>
+<h1 class="title">Raw bundle: Qwen3.8 27B EXL3 exl3-4bpw</h1>
+<p>Run <code>20261226T110538Z-qwen3-8-27b-exl3-f32bb8db</code>, week of <a href="/weeks/2026-12-28/">2026-12-28</a>.
+From the week of 2026-11-30, a bundle keeps its small files in the
+<a href="https://github.com/AtlantisAnalytics/bakeoff/tree/main/results/2026-12-28/runs/20261226T110538Z-qwen3-8-27b-exl3-f32bb8db">repository</a> and its larger ones, the answers and the
+samples, in our file store, where each file is named by its SHA-256. A download is correct when its
+SHA-256 equals its name. <code>bundle.json</code> lists every file with its hash.</p>
+<div class="table-wrap"><table>
+<tr><th>File</th><th>Where</th><th>SHA-256</th></tr>
+<tr><td><a href="https://github.com/AtlantisAnalytics/bakeoff/blob/main/results/2026-12-28/runs/20261226T110538Z-qwen3-8-27b-exl3-f32bb8db/bundle.json">bundle.json</a></td><td>repository</td><td><span class="muted">(the manifest)</span></td></tr><tr><td><a href="https://github.com/AtlantisAnalytics/bakeoff/blob/main/results/2026-12-28/runs/20261226T110538Z-qwen3-8-27b-exl3-f32bb8db/fit.jsonl">fit.jsonl</a></td><td>repository</td><td><code>1819f271287797643f4716922927ff1446010d683f9d1de0daf94bb3ac04961b</code></td></tr><tr><td><a href="https://data.bakeoff.si/sha256/42/42e0341821a7743b6fcfb4dca93914952f54c4ac1bd59e12a7c6bf13585be741">quality/format.exact-reply.jsonl</a></td><td>store</td><td><code>42e0341821a7743b6fcfb4dca93914952f54c4ac1bd59e12a7c6bf13585be741</code></td></tr><tr><td><a href="https://data.bakeoff.si/sha256/bb/bb3eee67a936d85a3ab328ca145509cfd188a5017184cc1d82332af66f0efeee">quality/general.gsm8k.jsonl</a></td><td>store</td><td><code>bb3eee67a936d85a3ab328ca145509cfd188a5017184cc1d82332af66f0efeee</code></td></tr><tr><td><a href="https://data.bakeoff.si/sha256/e9/e9c83c764d0e09ef424ae59921547011f5faf8b30c22d3ff6ff66e977450f761">quality/general.ifeval.jsonl</a></td><td>store</td><td><code>e9c83c764d0e09ef424ae59921547011f5faf8b30c22d3ff6ff66e977450f761</code></td></tr><tr><td><a href="https://data.bakeoff.si/sha256/36/3681a68dcc6fc4f21cd4277ab8e6e2aae8347228a45cfe725a285c0378b45c54">quality/general.open-ended.jsonl</a></td><td>store</td><td><code>3681a68dcc6fc4f21cd4277ab8e6e2aae8347228a45cfe725a285c0378b45c54</code></td></tr><tr><td><a href="https://data.bakeoff.si/sha256/55/55f55b079b3f9cc0b569a3b900605a49ed257381d8a9b88a7a31928f549545d2">quality/grounding.context-only.jsonl</a></td><td>store</td><td><code>55f55b079b3f9cc0b569a3b900605a49ed257381d8a9b88a7a31928f549545d2</code></td></tr><tr><td><a href="https://data.bakeoff.si/sha256/61/61e61fcaea01c028b45b4b576e61956a9c16e1639305fd7427c362fad481476f">quality/longctx.needle.jsonl</a></td><td>store</td><td><code>61e61fcaea01c028b45b4b576e61956a9c16e1639305fd7427c362fad481476f</code></td></tr><tr><td><a href="https://data.bakeoff.si/sha256/8c/8cd543aa653752b29f568249b072957cd1d02efecc78aa0a35cf68f532a1d234">quality/structured.json.jsonl</a></td><td>store</td><td><code>8cd543aa653752b29f568249b072957cd1d02efecc78aa0a35cf68f532a1d234</code></td></tr><tr><td><a href="https://data.bakeoff.si/sha256/a3/a31956305240ebce35ab54b05e60409a41cbe49118305ad5d447b766eef2f314">samples.jsonl</a></td><td>store</td><td><code>a31956305240ebce35ab54b05e60409a41cbe49118305ad5d447b766eef2f314</code></td></tr><tr><td><a href="https://github.com/AtlantisAnalytics/bakeoff/blob/main/results/2026-12-28/runs/20261226T110538Z-qwen3-8-27b-exl3-f32bb8db/speed.jsonl">speed.jsonl</a></td><td>repository</td><td><code>b59c5fdfe92b0cc7db0a3d81fe874cb27db1bc30ed9e3c6bdc5389acf2d6d8bb</code></td></tr>
+</table></div>
+<p>To fetch and check them all at once, from a clone of the repository:
+<code>uv run bakeoff store fetch results/2026-12-28/runs/20261226T110538Z-qwen3-8-27b-exl3-f32bb8db</code></p>
+</main>
+<div class="site-footer">
+<footer>
+<p class="footer-links"><a href="/why/">Why bakeoff</a><a href="/method/">Method</a><a href="/topology/">Multi-GPU</a><a href="/weeks/">Archive</a><a href="/api/v1/weeks/2026-12-28.json">This week as JSON</a><a href="/feed.xml">Feed</a><a href="https://x.com/dive_atlantis" rel="me noopener">X</a><a href="/independence/">Independence</a><a href="/privacy/">Privacy</a></p>
+
+<p><a class="maker" href="https://www.atlantisanalytics.com/"><img src="/atlantis.webp" width="40" height="40" alt="">A project of Atlantis Analytics</a></p>
+</footer>
+</div>
+</body>
+</html>
