@@ -1,0 +1,927 @@
+{
+  "bundle_format": "m2",
+  "run_id": "20261226T122845Z-qwen4-35b-a3b-exl3-5f97af64",
+  "started_at": "2026-12-26T12:28:45Z",
+  "ended_at": "2026-12-26T13:02:34Z",
+  "status": "complete",
+  "status_reason": null,
+  "config": {
+    "endpoint": {
+      "model": "i295-qwen4-35b-a3b-exl3",
+      "timeout_s": 600.0
+    },
+    "model": {
+      "label": "Qwen4 35B A3B EXL3",
+      "weights": "hf:turboderp/Qwen4-35B-A3B-exl3@daa9b5fc34816312ed38e4e3602c59fc47a597d7",
+      "weights_file": "",
+      "quant": "exl3-4.17bpw",
+      "runtime": "exllamav3",
+      "runtime_version": "exllamav3 1.7.4 (TabbyAPI bd42b6c)",
+      "envelope": "4× RTX 3060 12 GB (tensor parallel)",
+      "parallel": "tp=4",
+      "thinking": "template"
+    },
+    "quality": {
+      "suites": [
+        "general",
+        "format",
+        "structured",
+        "grounding",
+        "longctx"
+      ],
+      "private_suites": []
+    },
+    "speed": {
+      "concurrency": [
+        1,
+        4
+      ],
+      "repeats": 5,
+      "warmup": 1
+    },
+    "fit": {
+      "steps": [
+        4096,
+        8192,
+        16384,
+        32768,
+        65536,
+        131072
+      ],
+      "max_context": 0
+    }
+  },
+  "env": {
+    "host": {
+      "os": {
+        "value": "Linux",
+        "source": "measured"
+      },
+      "os_version": {
+        "value": "Ubuntu 24.04.5 LTS",
+        "source": "measured"
+      },
+      "cpu": {
+        "value": "Intel(R) Xeon(R) Gold 5215 CPU @ 2.20GHz",
+        "source": "measured"
+      },
+      "cpu_cores": {
+        "value": 40,
+        "source": "measured"
+      },
+      "ram_bytes": {
+        "value": 134790934528,
+        "source": "measured"
+      }
+    },
+    "gpus": [
+      {
+        "name": {
+          "value": "NVIDIA GeForce RTX 3060",
+          "source": "measured"
+        },
+        "vram_mib": {
+          "value": 12288,
+          "source": "measured"
+        },
+        "driver": {
+          "value": "570.207",
+          "source": "measured"
+        },
+        "cuda": {
+          "value": "12.8",
+          "source": "measured"
+        },
+        "power_limit_w": {
+          "value": 170.0,
+          "source": "measured"
+        },
+        "pcie_gen_max": {
+          "value": 3,
+          "source": "measured"
+        },
+        "pcie_width_max": {
+          "value": 16,
+          "source": "measured"
+        },
+        "pcie_width": {
+          "value": 16,
+          "source": "measured"
+        },
+        "numa_node": {
+          "value": 0,
+          "source": "measured"
+        },
+        "tensor_unlock": {
+          "value": "off",
+          "source": "measured"
+        }
+      },
+      {
+        "name": {
+          "value": "NVIDIA GeForce RTX 3060",
+          "source": "measured"
+        },
+        "vram_mib": {
+          "value": 12288,
+          "source": "measured"
+        },
+        "driver": {
+          "value": "570.207",
+          "source": "measured"
+        },
+        "cuda": {
+          "value": "12.8",
+          "source": "measured"
+        },
+        "power_limit_w": {
+          "value": 170.0,
+          "source": "measured"
+        },
+        "pcie_gen_max": {
+          "value": 3,
+          "source": "measured"
+        },
+        "pcie_width_max": {
+          "value": 16,
+          "source": "measured"
+        },
+        "pcie_width": {
+          "value": 16,
+          "source": "measured"
+        },
+        "numa_node": {
+          "value": 0,
+          "source": "measured"
+        },
+        "tensor_unlock": {
+          "value": "off",
+          "source": "measured"
+        }
+      },
+      {
+        "name": {
+          "value": "NVIDIA GeForce RTX 3060",
+          "source": "measured"
+        },
+        "vram_mib": {
+          "value": 12288,
+          "source": "measured"
+        },
+        "driver": {
+          "value": "570.207",
+          "source": "measured"
+        },
+        "cuda": {
+          "value": "12.8",
+          "source": "measured"
+        },
+        "power_limit_w": {
+          "value": 170.0,
+          "source": "measured"
+        },
+        "pcie_gen_max": {
+          "value": 3,
+          "source": "measured"
+        },
+        "pcie_width_max": {
+          "value": 16,
+          "source": "measured"
+        },
+        "pcie_width": {
+          "value": 16,
+          "source": "measured"
+        },
+        "numa_node": {
+          "value": 1,
+          "source": "measured"
+        },
+        "tensor_unlock": {
+          "value": "off",
+          "source": "measured"
+        }
+      },
+      {
+        "name": {
+          "value": "NVIDIA GeForce RTX 3060",
+          "source": "measured"
+        },
+        "vram_mib": {
+          "value": 12288,
+          "source": "measured"
+        },
+        "driver": {
+          "value": "570.207",
+          "source": "measured"
+        },
+        "cuda": {
+          "value": "12.8",
+          "source": "measured"
+        },
+        "power_limit_w": {
+          "value": 170.0,
+          "source": "measured"
+        },
+        "pcie_gen_max": {
+          "value": 3,
+          "source": "measured"
+        },
+        "pcie_width_max": {
+          "value": 16,
+          "source": "measured"
+        },
+        "pcie_width": {
+          "value": 16,
+          "source": "measured"
+        },
+        "numa_node": {
+          "value": 1,
+          "source": "measured"
+        },
+        "tensor_unlock": {
+          "value": "off",
+          "source": "measured"
+        }
+      }
+    ],
+    "gpu_links": [
+      {
+        "gpus": {
+          "value": [
+            0,
+            1
+          ],
+          "source": "measured"
+        },
+        "path": {
+          "value": "NODE",
+          "source": "measured"
+        },
+        "p2p_read": {
+          "value": "CNS",
+          "source": "measured"
+        }
+      },
+      {
+        "gpus": {
+          "value": [
+            0,
+            2
+          ],
+          "source": "measured"
+        },
+        "path": {
+          "value": "SYS",
+          "source": "measured"
+        },
+        "p2p_read": {
+          "value": "CNS",
+          "source": "measured"
+        }
+      },
+      {
+        "gpus": {
+          "value": [
+            0,
+            3
+          ],
+          "source": "measured"
+        },
+        "path": {
+          "value": "SYS",
+          "source": "measured"
+        },
+        "p2p_read": {
+          "value": "CNS",
+          "source": "measured"
+        }
+      },
+      {
+        "gpus": {
+          "value": [
+            1,
+            2
+          ],
+          "source": "measured"
+        },
+        "path": {
+          "value": "SYS",
+          "source": "measured"
+        },
+        "p2p_read": {
+          "value": "CNS",
+          "source": "measured"
+        }
+      },
+      {
+        "gpus": {
+          "value": [
+            1,
+            3
+          ],
+          "source": "measured"
+        },
+        "path": {
+          "value": "SYS",
+          "source": "measured"
+        },
+        "p2p_read": {
+          "value": "CNS",
+          "source": "measured"
+        }
+      },
+      {
+        "gpus": {
+          "value": [
+            2,
+            3
+          ],
+          "source": "measured"
+        },
+        "path": {
+          "value": "NODE",
+          "source": "measured"
+        },
+        "p2p_read": {
+          "value": "CNS",
+          "source": "measured"
+        }
+      }
+    ],
+    "runtime": {
+      "name": {
+        "value": "exllamav3",
+        "source": "operator"
+      },
+      "version": {
+        "value": "exllamav3 1.7.4 (TabbyAPI bd42b6c)",
+        "source": "operator"
+      },
+      "served_model": {
+        "value": "i295-qwen4-35b-a3b-exl3",
+        "source": "reported"
+      }
+    },
+    "model": {
+      "label": {
+        "value": "Qwen4 35B A3B EXL3",
+        "source": "operator"
+      },
+      "weights": {
+        "value": "hf:turboderp/Qwen4-35B-A3B-exl3@daa9b5fc34816312ed38e4e3602c59fc47a597d7",
+        "source": "operator"
+      },
+      "weights_file": {
+        "value": null,
+        "source": "not_captured"
+      },
+      "quant": {
+        "value": "exl3-4.17bpw",
+        "source": "operator"
+      },
+      "envelope": {
+        "value": "4× RTX 3060 12 GB (tensor parallel)",
+        "source": "operator"
+      },
+      "parallel": {
+        "value": "tp=4",
+        "source": "operator"
+      },
+      "thinking": {
+        "value": "template",
+        "source": "operator"
+      }
+    },
+    "harness": {
+      "version": {
+        "value": "0.1.0",
+        "source": "measured"
+      },
+      "git_commit": {
+        "value": "cbb91c7ff73cd6d421066dd33fe52939ee28e1e5",
+        "source": "reported"
+      },
+      "git_dirty": {
+        "value": false,
+        "source": "reported"
+      },
+      "python": {
+        "value": "3.12.3",
+        "source": "measured"
+      }
+    }
+  },
+  "suites": [
+    {
+      "key": "format/exact-reply",
+      "version": 2,
+      "split": "public",
+      "hash": "6c24304f5a30db56e9bb058c7a65efef434e8de3adfbd295ddf54b4a7321418b"
+    },
+    {
+      "key": "general/gsm8k",
+      "version": 1,
+      "split": "public",
+      "hash": "d4ec1bc3a8d9e923b4ea9c5c93d38408dacea29ef122ec9a282e0c580e73d2cf"
+    },
+    {
+      "key": "general/ifeval",
+      "version": 1,
+      "split": "public",
+      "hash": "12bd8b43e444548de4682745d6bd30d6ee9625a7bbe0c0930620a6b08d9ca7d5"
+    },
+    {
+      "key": "general/open-ended",
+      "version": 1,
+      "split": "public",
+      "hash": "bd3b526afc44cef56caf574f6e5f2267e4f266448a7f1338535274146f628d62"
+    },
+    {
+      "key": "grounding/context-only",
+      "version": 2,
+      "split": "public",
+      "hash": "391f19a5c5e85e1937355ffba0cb3aff2292fcd8dd46ea6fac5d7f807c844e68"
+    },
+    {
+      "key": "longctx/needle",
+      "version": 2,
+      "split": "public",
+      "hash": "088d1c665dd04cc80bd77e4863ebc97cdc33a326ad8fd4aae8c3e39a20614ea7"
+    },
+    {
+      "key": "structured/json",
+      "version": 2,
+      "split": "public",
+      "hash": "77d499ef0fa8d7b8b903d3afb89f429a9a6060b94ed15128c1f1c7ee41f23bcd"
+    }
+  ],
+  "quality": {
+    "suites": [
+      {
+        "key": "format/exact-reply",
+        "track": "format",
+        "name": "exact-reply",
+        "version": 2,
+        "split": "public",
+        "hash": "6c24304f5a30db56e9bb058c7a65efef434e8de3adfbd295ddf54b4a7321418b",
+        "n": 30,
+        "items_total": 30,
+        "passed": 30,
+        "errors": 0,
+        "truncated": 0,
+        "accuracy": 1.0,
+        "ci95": [
+          0.8864829086095221,
+          1.0
+        ]
+      },
+      {
+        "key": "general/gsm8k",
+        "track": "general",
+        "name": "gsm8k",
+        "version": 1,
+        "split": "public",
+        "hash": "d4ec1bc3a8d9e923b4ea9c5c93d38408dacea29ef122ec9a282e0c580e73d2cf",
+        "n": 100,
+        "items_total": 100,
+        "passed": 98,
+        "errors": 0,
+        "truncated": 0,
+        "accuracy": 0.98,
+        "ci95": [
+          0.9299868370580063,
+          0.9944981477650318
+        ]
+      },
+      {
+        "key": "general/ifeval",
+        "track": "general",
+        "name": "ifeval",
+        "version": 1,
+        "split": "public",
+        "hash": "12bd8b43e444548de4682745d6bd30d6ee9625a7bbe0c0930620a6b08d9ca7d5",
+        "n": 100,
+        "items_total": 100,
+        "passed": 74,
+        "errors": 0,
+        "truncated": 11,
+        "accuracy": 0.74,
+        "ci95": [
+          0.6462882736813838,
+          0.8159542187301354
+        ]
+      },
+      {
+        "key": "general/open-ended",
+        "track": "general",
+        "name": "open-ended",
+        "version": 1,
+        "split": "public",
+        "hash": "bd3b526afc44cef56caf574f6e5f2267e4f266448a7f1338535274146f628d62",
+        "n": 20,
+        "items_total": 20,
+        "passed": null,
+        "errors": 0,
+        "truncated": 5,
+        "accuracy": null,
+        "ci95": null
+      },
+      {
+        "key": "grounding/context-only",
+        "track": "grounding",
+        "name": "context-only",
+        "version": 2,
+        "split": "public",
+        "hash": "391f19a5c5e85e1937355ffba0cb3aff2292fcd8dd46ea6fac5d7f807c844e68",
+        "n": 40,
+        "items_total": 40,
+        "passed": 40,
+        "errors": 0,
+        "truncated": 0,
+        "accuracy": 1.0,
+        "ci95": [
+          0.9123754607496077,
+          1.0
+        ]
+      },
+      {
+        "key": "longctx/needle",
+        "track": "longctx",
+        "name": "needle",
+        "version": 2,
+        "split": "public",
+        "hash": "088d1c665dd04cc80bd77e4863ebc97cdc33a326ad8fd4aae8c3e39a20614ea7",
+        "n": 27,
+        "items_total": 27,
+        "passed": 26,
+        "errors": 0,
+        "truncated": 0,
+        "accuracy": 0.9629629629629629,
+        "ci95": [
+          0.8171614606584348,
+          0.9934320234669025
+        ]
+      },
+      {
+        "key": "structured/json",
+        "track": "structured",
+        "name": "json",
+        "version": 2,
+        "split": "public",
+        "hash": "77d499ef0fa8d7b8b903d3afb89f429a9a6060b94ed15128c1f1c7ee41f23bcd",
+        "n": 30,
+        "items_total": 30,
+        "passed": 30,
+        "errors": 0,
+        "truncated": 0,
+        "accuracy": 1.0,
+        "ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "extractable_accuracy": 1.0,
+        "extractable_ci95": [
+          0.8864829086095221,
+          1.0
+        ]
+      }
+    ],
+    "tracks": {
+      "format": 1.0,
+      "general": 0.86,
+      "grounding": 1.0,
+      "longctx": 0.9629629629629629,
+      "structured": 1.0
+    }
+  },
+  "speed": {
+    "short@1": {
+      "ttft_s": {
+        "median": 0.2116025270006503,
+        "min": 0.18836181799997576,
+        "max": 0.23439909700027783,
+        "n": 5
+      },
+      "prefill_tps": {
+        "median": 789.2155276552381,
+        "min": 725.258766674338,
+        "max": 891.9005018311175,
+        "n": 5
+      },
+      "decode_tps": {
+        "median": 70.66552716443472,
+        "min": 57.883036816646026,
+        "max": 75.50872786152844,
+        "n": 5
+      },
+      "aggregate_tps": {
+        "median": 67.07640362935709,
+        "min": 55.44680038674115,
+        "max": 71.28970348212083,
+        "n": 5
+      },
+      "cached_tokens": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "usage_source": "reported",
+      "ignore_eos": true
+    },
+    "short@4": {
+      "ttft_s": {
+        "median": 0.6460229680001248,
+        "min": 0.5034983109999303,
+        "max": 0.7679498979996424,
+        "n": 20
+      },
+      "prefill_tps": {
+        "median": 254.7458713639116,
+        "min": 220.06643980318452,
+        "max": 331.40889282817096,
+        "n": 20
+      },
+      "decode_tps": {
+        "median": 42.21840626589102,
+        "min": 41.1663304075124,
+        "max": 44.87923288825067,
+        "n": 20
+      },
+      "aggregate_tps": {
+        "median": 153.05242152769483,
+        "min": 148.72497767281962,
+        "max": 161.84049494338097,
+        "n": 5
+      },
+      "cached_tokens": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 20
+      },
+      "usage_source": "reported",
+      "ignore_eos": true
+    },
+    "long@1": {
+      "ttft_s": {
+        "median": 1.869191989000683,
+        "min": 1.8237433189997319,
+        "max": 2.3444391590001032,
+        "n": 5
+      },
+      "prefill_tps": {
+        "median": 1253.482795661149,
+        "min": 989.5756906694365,
+        "max": 1288.5585243919654,
+        "n": 5
+      },
+      "decode_tps": {
+        "median": 64.02282873905402,
+        "min": 56.9822179688353,
+        "max": 66.16660753957702,
+        "n": 5
+      },
+      "aggregate_tps": {
+        "median": 43.7446345422165,
+        "min": 37.53930203621241,
+        "max": 45.08906904827265,
+        "n": 5
+      },
+      "cached_tokens": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "usage_source": "reported",
+      "ignore_eos": true
+    },
+    "long@4": {
+      "ttft_s": {
+        "median": 7.167290736999803,
+        "min": 4.386081003999607,
+        "max": 7.562560638999457,
+        "n": 20
+      },
+      "prefill_tps": {
+        "median": 324.6159440635315,
+        "min": 305.6821391370842,
+        "max": 532.3659088536544,
+        "n": 20
+      },
+      "decode_tps": {
+        "median": 42.57453920039099,
+        "min": 41.69962590107789,
+        "max": 43.98191814415341,
+        "n": 20
+      },
+      "aggregate_tps": {
+        "median": 78.3830981423172,
+        "min": 75.55516309665774,
+        "max": 100.29796788674837,
+        "n": 5
+      },
+      "cached_tokens": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 20
+      },
+      "usage_source": "reported",
+      "ignore_eos": true
+    }
+  },
+  "fit": {
+    "max_context_passed": 131072,
+    "inconclusive_at": null,
+    "server_context": 131072,
+    "server_context_probe": "pre_fit",
+    "limit_source": "reported",
+    "truncation_check": "measured",
+    "incomplete": false,
+    "steps": {
+      "4096": {
+        "status": "skipped",
+        "reason": "step too small for the prompt overhead"
+      },
+      "8192": {
+        "status": "pass",
+        "kv_fraction": null
+      },
+      "16384": {
+        "status": "pass",
+        "kv_fraction": null
+      },
+      "32768": {
+        "status": "pass",
+        "kv_fraction": null
+      },
+      "65536": {
+        "status": "pass",
+        "kv_fraction": null
+      },
+      "131072": {
+        "status": "pass",
+        "kv_fraction": null
+      }
+    },
+    "kv": {
+      "capacity_tokens": {
+        "value": null,
+        "source": "not_captured"
+      },
+      "block_size": {
+        "value": null,
+        "source": "not_captured"
+      },
+      "cache_dtype": {
+        "value": null,
+        "source": "not_captured"
+      }
+    }
+  },
+  "memory": {
+    "platform": {
+      "value": "nvidia",
+      "source": "measured"
+    },
+    "baseline": {
+      "value": {
+        "mem_used_mib_total": 24990,
+        "mem_used_mib_per_gpu": [
+          6773,
+          6069,
+          6109,
+          6039
+        ],
+        "power_w_mean": 145.94,
+        "power_w_max": 145.94
+      },
+      "source": "measured"
+    },
+    "peaks": {
+      "value": {
+        "baseline": {
+          "mem_used_mib_total": 24990,
+          "mem_used_mib_per_gpu": [
+            6773,
+            6069,
+            6109,
+            6039
+          ],
+          "power_w_mean": 145.94,
+          "power_w_max": 145.94
+        },
+        "quality": {
+          "mem_used_mib_total": 26712,
+          "mem_used_mib_per_gpu": [
+            7285,
+            6465,
+            6507,
+            6455
+          ],
+          "power_w_mean": 340.60601651592606,
+          "power_w_max": 466.81
+        },
+        "speed": {
+          "mem_used_mib_total": 26896,
+          "mem_used_mib_per_gpu": [
+            7335,
+            6509,
+            6553,
+            6499
+          ],
+          "power_w_mean": 341.0430536912752,
+          "power_w_max": 469.45
+        },
+        "fit:calibrate": {
+          "mem_used_mib_total": 26896,
+          "mem_used_mib_per_gpu": [
+            7335,
+            6509,
+            6553,
+            6499
+          ],
+          "power_w_mean": 424.28999999999996,
+          "power_w_max": 453.67
+        },
+        "fit:8192": {
+          "mem_used_mib_total": 26896,
+          "mem_used_mib_per_gpu": [
+            7335,
+            6509,
+            6553,
+            6499
+          ],
+          "power_w_mean": 413.0709090909091,
+          "power_w_max": 451.52
+        },
+        "fit:16384": {
+          "mem_used_mib_total": 26904,
+          "mem_used_mib_per_gpu": [
+            7335,
+            6513,
+            6557,
+            6499
+          ],
+          "power_w_mean": 411.81838709677425,
+          "power_w_max": 466.3
+        },
+        "fit:32768": {
+          "mem_used_mib_total": 26908,
+          "mem_used_mib_per_gpu": [
+            7339,
+            6513,
+            6557,
+            6499
+          ],
+          "power_w_mean": 419.512676056338,
+          "power_w_max": 463.28
+        },
+        "fit:65536": {
+          "mem_used_mib_total": 26908,
+          "mem_used_mib_per_gpu": [
+            7339,
+            6513,
+            6557,
+            6499
+          ],
+          "power_w_mean": 427.4909333333333,
+          "power_w_max": 467.04
+        },
+        "fit:131072": {
+          "mem_used_mib_total": 26928,
+          "mem_used_mib_per_gpu": [
+            7339,
+            6513,
+            6557,
+            6519
+          ],
+          "power_w_mean": 421.4572972972973,
+          "power_w_max": 466.69
+        }
+      },
+      "source": "measured"
+    },
+    "runtime_reported": {
+      "size_vram": {
+        "value": null,
+        "source": "not_captured"
+      }
+    }
+  },
+  "files": {
+    "quality/format.exact-reply.jsonl": "319aa62422fc4b775e2f7bce70fe40c28e054f615db71c61400f4fa463446af9",
+    "quality/general.gsm8k.jsonl": "f7afc3ab4ebcc69907f24212ef47dc8ccc9ba3d393cfa921b04c75c64119ab51",
+    "quality/general.ifeval.jsonl": "ec01f9fddc6278c90ab81039d6eb1f415155ddc31af3c1c7164c4c98c7254642",
+    "quality/general.open-ended.jsonl": "30eb4e316b7452bf8159ced1aec7de7bab45a868b15ef8d27c0ae690e0bde2af",
+    "quality/grounding.context-only.jsonl": "85b6ae9982ad280183e23de694006604505ea7df5a0f0c1ea5a0a47d0664ac5c",
+    "quality/longctx.needle.jsonl": "be1cc09e1354388d2c60db11f7d1a794280ded75ecb91e890e06e3cb4f354316",
+    "quality/structured.json.jsonl": "baf6134fdf8afc9b2fb65a8608ca5892ac3f1fdfb18897f9f20f441a881cb8d9",
+    "speed.jsonl": "5c00af7eac4dd03166e17c6100969999d9906eece2c3bbb4466b9168303adf52",
+    "fit.jsonl": "1b8f0a7785d2d7c66847d2fb916ff5ca3e4d9dac1d2041f254679fd185adc2f9",
+    "samples.jsonl": "2d63e03107a489825bddc7283ccb900497db0a4444c5ef8ed8433ad10f29bbd8"
+  },
+  "bundle_sha256": "ac213e1f9e11ff8615ee1cc148de61fccc65a84b8a6ea841634cd9c516727fe1"
+}

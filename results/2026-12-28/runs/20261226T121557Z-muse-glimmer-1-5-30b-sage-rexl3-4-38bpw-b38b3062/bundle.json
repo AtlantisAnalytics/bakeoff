@@ -1,0 +1,668 @@
+{
+  "bundle_format": "m2",
+  "run_id": "20261226T121557Z-muse-glimmer-1-5-30b-sage-rexl3-4-38bpw-b38b3062",
+  "started_at": "2026-12-26T12:15:57Z",
+  "ended_at": "2026-12-26T13:18:30Z",
+  "status": "complete",
+  "status_reason": null,
+  "config": {
+    "endpoint": {
+      "model": "i292-muse-glimmer-1-5-30b-sage-rexl3-4-38bpw",
+      "timeout_s": 600.0
+    },
+    "model": {
+      "label": "Muse Glimmer 1.5 30B SAGE REXL3 4.38bpw",
+      "weights": "hf:vcruz305/Muse-Glimmer-1.5-30B-SAGE-REXL3-4.38bpw@4f9468c171128d96fb716e49c2e228ae1d7aa559",
+      "weights_file": "",
+      "quant": "exl3",
+      "runtime": "exllamav3",
+      "runtime_version": "exllamav3 1.7.4 (TabbyAPI bd42b6c)",
+      "envelope": "1× RTX 3090 Ti 24 GB",
+      "parallel": "",
+      "thinking": "template"
+    },
+    "quality": {
+      "suites": [
+        "general",
+        "format",
+        "structured",
+        "grounding",
+        "longctx"
+      ],
+      "private_suites": []
+    },
+    "speed": {
+      "concurrency": [
+        1,
+        4
+      ],
+      "repeats": 5,
+      "warmup": 1
+    },
+    "fit": {
+      "steps": [
+        4096,
+        8192,
+        16384,
+        32768,
+        65536,
+        131072
+      ],
+      "max_context": 0
+    }
+  },
+  "env": {
+    "host": {
+      "os": {
+        "value": "Linux",
+        "source": "measured"
+      },
+      "os_version": {
+        "value": "Ubuntu 24.04.5 LTS",
+        "source": "measured"
+      },
+      "cpu": {
+        "value": "Intel(R) Xeon(R) Gold 6150 CPU @ 2.70GHz",
+        "source": "measured"
+      },
+      "cpu_cores": {
+        "value": 18,
+        "source": "measured"
+      },
+      "ram_bytes": {
+        "value": 67401674752,
+        "source": "measured"
+      }
+    },
+    "gpus": [
+      {
+        "name": {
+          "value": "NVIDIA GeForce RTX 3090 Ti",
+          "source": "measured"
+        },
+        "vram_mib": {
+          "value": 24564,
+          "source": "measured"
+        },
+        "driver": {
+          "value": "570.207",
+          "source": "measured"
+        },
+        "cuda": {
+          "value": "12.8",
+          "source": "measured"
+        },
+        "power_limit_w": {
+          "value": 450.0,
+          "source": "measured"
+        },
+        "pcie_gen_max": {
+          "value": 3,
+          "source": "measured"
+        },
+        "pcie_width_max": {
+          "value": 16,
+          "source": "measured"
+        },
+        "pcie_width": {
+          "value": 16,
+          "source": "measured"
+        },
+        "numa_node": {
+          "value": null,
+          "source": "not_captured"
+        },
+        "tensor_unlock": {
+          "value": "off",
+          "source": "measured"
+        }
+      }
+    ],
+    "gpu_links": [],
+    "runtime": {
+      "name": {
+        "value": "exllamav3",
+        "source": "operator"
+      },
+      "version": {
+        "value": "exllamav3 1.7.4 (TabbyAPI bd42b6c)",
+        "source": "operator"
+      },
+      "served_model": {
+        "value": "i292-muse-glimmer-1-5-30b-sage-rexl3-4-38bpw",
+        "source": "reported"
+      }
+    },
+    "model": {
+      "label": {
+        "value": "Muse Glimmer 1.5 30B SAGE REXL3 4.38bpw",
+        "source": "operator"
+      },
+      "weights": {
+        "value": "hf:vcruz305/Muse-Glimmer-1.5-30B-SAGE-REXL3-4.38bpw@4f9468c171128d96fb716e49c2e228ae1d7aa559",
+        "source": "operator"
+      },
+      "weights_file": {
+        "value": null,
+        "source": "not_captured"
+      },
+      "quant": {
+        "value": "exl3",
+        "source": "operator"
+      },
+      "envelope": {
+        "value": "1× RTX 3090 Ti 24 GB",
+        "source": "operator"
+      },
+      "parallel": {
+        "value": null,
+        "source": "not_captured"
+      },
+      "thinking": {
+        "value": "template",
+        "source": "operator"
+      }
+    },
+    "harness": {
+      "version": {
+        "value": "0.1.0",
+        "source": "measured"
+      },
+      "git_commit": {
+        "value": "cbb91c7ff73cd6d421066dd33fe52939ee28e1e5",
+        "source": "reported"
+      },
+      "git_dirty": {
+        "value": false,
+        "source": "reported"
+      },
+      "python": {
+        "value": "3.12.3",
+        "source": "measured"
+      }
+    }
+  },
+  "suites": [
+    {
+      "key": "format/exact-reply",
+      "version": 2,
+      "split": "public",
+      "hash": "6c24304f5a30db56e9bb058c7a65efef434e8de3adfbd295ddf54b4a7321418b"
+    },
+    {
+      "key": "general/gsm8k",
+      "version": 1,
+      "split": "public",
+      "hash": "d4ec1bc3a8d9e923b4ea9c5c93d38408dacea29ef122ec9a282e0c580e73d2cf"
+    },
+    {
+      "key": "general/ifeval",
+      "version": 1,
+      "split": "public",
+      "hash": "12bd8b43e444548de4682745d6bd30d6ee9625a7bbe0c0930620a6b08d9ca7d5"
+    },
+    {
+      "key": "general/open-ended",
+      "version": 1,
+      "split": "public",
+      "hash": "bd3b526afc44cef56caf574f6e5f2267e4f266448a7f1338535274146f628d62"
+    },
+    {
+      "key": "grounding/context-only",
+      "version": 2,
+      "split": "public",
+      "hash": "391f19a5c5e85e1937355ffba0cb3aff2292fcd8dd46ea6fac5d7f807c844e68"
+    },
+    {
+      "key": "longctx/needle",
+      "version": 2,
+      "split": "public",
+      "hash": "088d1c665dd04cc80bd77e4863ebc97cdc33a326ad8fd4aae8c3e39a20614ea7"
+    },
+    {
+      "key": "structured/json",
+      "version": 2,
+      "split": "public",
+      "hash": "77d499ef0fa8d7b8b903d3afb89f429a9a6060b94ed15128c1f1c7ee41f23bcd"
+    }
+  ],
+  "quality": {
+    "suites": [
+      {
+        "key": "format/exact-reply",
+        "track": "format",
+        "name": "exact-reply",
+        "version": 2,
+        "split": "public",
+        "hash": "6c24304f5a30db56e9bb058c7a65efef434e8de3adfbd295ddf54b4a7321418b",
+        "n": 30,
+        "items_total": 30,
+        "passed": 30,
+        "errors": 0,
+        "truncated": 0,
+        "accuracy": 1.0,
+        "ci95": [
+          0.8864829086095221,
+          1.0
+        ]
+      },
+      {
+        "key": "general/gsm8k",
+        "track": "general",
+        "name": "gsm8k",
+        "version": 1,
+        "split": "public",
+        "hash": "d4ec1bc3a8d9e923b4ea9c5c93d38408dacea29ef122ec9a282e0c580e73d2cf",
+        "n": 100,
+        "items_total": 100,
+        "passed": 97,
+        "errors": 0,
+        "truncated": 1,
+        "accuracy": 0.97,
+        "ci95": [
+          0.915479219195973,
+          0.9897456617765851
+        ]
+      },
+      {
+        "key": "general/ifeval",
+        "track": "general",
+        "name": "ifeval",
+        "version": 1,
+        "split": "public",
+        "hash": "12bd8b43e444548de4682745d6bd30d6ee9625a7bbe0c0930620a6b08d9ca7d5",
+        "n": 100,
+        "items_total": 100,
+        "passed": 75,
+        "errors": 0,
+        "truncated": 21,
+        "accuracy": 0.75,
+        "ci95": [
+          0.6569535362992417,
+          0.8245490599627573
+        ]
+      },
+      {
+        "key": "general/open-ended",
+        "track": "general",
+        "name": "open-ended",
+        "version": 1,
+        "split": "public",
+        "hash": "bd3b526afc44cef56caf574f6e5f2267e4f266448a7f1338535274146f628d62",
+        "n": 20,
+        "items_total": 20,
+        "passed": null,
+        "errors": 0,
+        "truncated": 7,
+        "accuracy": null,
+        "ci95": null
+      },
+      {
+        "key": "grounding/context-only",
+        "track": "grounding",
+        "name": "context-only",
+        "version": 2,
+        "split": "public",
+        "hash": "391f19a5c5e85e1937355ffba0cb3aff2292fcd8dd46ea6fac5d7f807c844e68",
+        "n": 40,
+        "items_total": 40,
+        "passed": 40,
+        "errors": 0,
+        "truncated": 0,
+        "accuracy": 1.0,
+        "ci95": [
+          0.9123754607496077,
+          1.0
+        ]
+      },
+      {
+        "key": "longctx/needle",
+        "track": "longctx",
+        "name": "needle",
+        "version": 2,
+        "split": "public",
+        "hash": "088d1c665dd04cc80bd77e4863ebc97cdc33a326ad8fd4aae8c3e39a20614ea7",
+        "n": 27,
+        "items_total": 27,
+        "passed": 26,
+        "errors": 0,
+        "truncated": 1,
+        "accuracy": 0.9629629629629629,
+        "ci95": [
+          0.8171614606584348,
+          0.9934320234669025
+        ]
+      },
+      {
+        "key": "structured/json",
+        "track": "structured",
+        "name": "json",
+        "version": 2,
+        "split": "public",
+        "hash": "77d499ef0fa8d7b8b903d3afb89f429a9a6060b94ed15128c1f1c7ee41f23bcd",
+        "n": 30,
+        "items_total": 30,
+        "passed": 30,
+        "errors": 0,
+        "truncated": 0,
+        "accuracy": 1.0,
+        "ci95": [
+          0.8864829086095221,
+          1.0
+        ],
+        "extractable_accuracy": 1.0,
+        "extractable_ci95": [
+          0.8864829086095221,
+          1.0
+        ]
+      }
+    ],
+    "tracks": {
+      "format": 1.0,
+      "general": 0.86,
+      "grounding": 1.0,
+      "longctx": 0.9629629629629629,
+      "structured": 1.0
+    }
+  },
+  "speed": {
+    "short@1": {
+      "ttft_s": {
+        "median": 0.2887358039997707,
+        "min": 0.2879914830000416,
+        "max": 0.3108153550001589,
+        "n": 5
+      },
+      "prefill_tps": {
+        "median": 912.9084476454909,
+        "min": 855.8135745895308,
+        "max": 921.2574135773311,
+        "n": 5
+      },
+      "decode_tps": {
+        "median": 48.913379050935816,
+        "min": 48.86480047300352,
+        "max": 49.04677891952784,
+        "n": 5
+      },
+      "aggregate_tps": {
+        "median": 46.52444924724088,
+        "min": 46.29884431521473,
+        "max": 46.654799279769335,
+        "n": 5
+      },
+      "cached_tokens": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "usage_source": "reported",
+      "ignore_eos": true
+    },
+    "short@4": {
+      "ttft_s": {
+        "median": 0.8755110579995744,
+        "min": 0.8055385699999533,
+        "max": 1.1439823219998289,
+        "n": 20
+      },
+      "prefill_tps": {
+        "median": 299.7938261508162,
+        "min": 231.64693623651962,
+        "max": 328.83945430063915,
+        "n": 20
+      },
+      "decode_tps": {
+        "median": 37.7746571967142,
+        "min": 37.58150843903307,
+        "max": 38.106939360761764,
+        "n": 20
+      },
+      "aggregate_tps": {
+        "median": 133.60072797104795,
+        "min": 130.6643142938796,
+        "max": 134.3988157145908,
+        "n": 5
+      },
+      "cached_tokens": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 20
+      },
+      "usage_source": "reported",
+      "ignore_eos": true
+    },
+    "long@1": {
+      "ttft_s": {
+        "median": 0.7732584280001902,
+        "min": 0.7626304320001509,
+        "max": 0.8037467330004802,
+        "n": 5
+      },
+      "prefill_tps": {
+        "median": 2389.090384159254,
+        "min": 2311.673470900304,
+        "max": 2401.525716056655,
+        "n": 5
+      },
+      "decode_tps": {
+        "median": 48.03016868695279,
+        "min": 48.00099825811967,
+        "max": 48.17930282372134,
+        "n": 5
+      },
+      "aggregate_tps": {
+        "median": 42.09081283494319,
+        "min": 41.878582600679955,
+        "max": 42.243339299011815,
+        "n": 5
+      },
+      "cached_tokens": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 5
+      },
+      "usage_source": "reported",
+      "ignore_eos": true
+    },
+    "long@4": {
+      "ttft_s": {
+        "median": 2.78639754850019,
+        "min": 2.743576192000546,
+        "max": 2.800228273999892,
+        "n": 20
+      },
+      "prefill_tps": {
+        "median": 662.7003476137196,
+        "min": 654.1176506766017,
+        "max": 672.2339802382373,
+        "n": 20
+      },
+      "decode_tps": {
+        "median": 36.70057611791661,
+        "min": 36.67505981115186,
+        "max": 36.70739997880756,
+        "n": 20
+      },
+      "aggregate_tps": {
+        "median": 105.18102735224166,
+        "min": 104.9901326197752,
+        "max": 105.62159561523073,
+        "n": 5
+      },
+      "cached_tokens": {
+        "median": 0.0,
+        "min": 0,
+        "max": 0,
+        "n": 20
+      },
+      "usage_source": "reported",
+      "ignore_eos": true
+    }
+  },
+  "fit": {
+    "max_context_passed": 131072,
+    "inconclusive_at": null,
+    "server_context": 131072,
+    "server_context_probe": "pre_fit",
+    "limit_source": "reported",
+    "truncation_check": "measured",
+    "incomplete": false,
+    "steps": {
+      "4096": {
+        "status": "skipped",
+        "reason": "step too small for the prompt overhead"
+      },
+      "8192": {
+        "status": "pass",
+        "kv_fraction": null
+      },
+      "16384": {
+        "status": "pass",
+        "kv_fraction": null
+      },
+      "32768": {
+        "status": "pass",
+        "kv_fraction": null
+      },
+      "65536": {
+        "status": "pass",
+        "kv_fraction": null
+      },
+      "131072": {
+        "status": "pass",
+        "kv_fraction": null
+      }
+    },
+    "kv": {
+      "capacity_tokens": {
+        "value": null,
+        "source": "not_captured"
+      },
+      "block_size": {
+        "value": null,
+        "source": "not_captured"
+      },
+      "cache_dtype": {
+        "value": null,
+        "source": "not_captured"
+      }
+    }
+  },
+  "memory": {
+    "platform": {
+      "value": "nvidia",
+      "source": "measured"
+    },
+    "baseline": {
+      "value": {
+        "mem_used_mib_total": 16676,
+        "mem_used_mib_per_gpu": [
+          16676
+        ],
+        "power_w_mean": 105.11,
+        "power_w_max": 105.11
+      },
+      "source": "measured"
+    },
+    "peaks": {
+      "value": {
+        "baseline": {
+          "mem_used_mib_total": 16676,
+          "mem_used_mib_per_gpu": [
+            16676
+          ],
+          "power_w_mean": 105.11,
+          "power_w_max": 105.11
+        },
+        "quality": {
+          "mem_used_mib_total": 17356,
+          "mem_used_mib_per_gpu": [
+            17356
+          ],
+          "power_w_mean": 437.86076308013213,
+          "power_w_max": 447.37
+        },
+        "speed": {
+          "mem_used_mib_total": 17382,
+          "mem_used_mib_per_gpu": [
+            17382
+          ],
+          "power_w_mean": 431.41810810810813,
+          "power_w_max": 447.36
+        },
+        "fit:calibrate": {
+          "mem_used_mib_total": 17382,
+          "mem_used_mib_per_gpu": [
+            17382
+          ],
+          "power_w_mean": 392.5425,
+          "power_w_max": 414.35
+        },
+        "fit:8192": {
+          "mem_used_mib_total": 17382,
+          "mem_used_mib_per_gpu": [
+            17382
+          ],
+          "power_w_mean": 441.88740384615386,
+          "power_w_max": 446.8
+        },
+        "fit:16384": {
+          "mem_used_mib_total": 17382,
+          "mem_used_mib_per_gpu": [
+            17382
+          ],
+          "power_w_mean": 437.3814049586777,
+          "power_w_max": 446.87
+        },
+        "fit:32768": {
+          "mem_used_mib_total": 17382,
+          "mem_used_mib_per_gpu": [
+            17382
+          ],
+          "power_w_mean": 429.1365359477124,
+          "power_w_max": 446.84
+        },
+        "fit:65536": {
+          "mem_used_mib_total": 17382,
+          "mem_used_mib_per_gpu": [
+            17382
+          ],
+          "power_w_mean": 413.75852017937217,
+          "power_w_max": 447.17
+        },
+        "fit:131072": {
+          "mem_used_mib_total": 17382,
+          "mem_used_mib_per_gpu": [
+            17382
+          ],
+          "power_w_mean": 393.97349282296653,
+          "power_w_max": 446.72
+        }
+      },
+      "source": "measured"
+    },
+    "runtime_reported": {
+      "size_vram": {
+        "value": null,
+        "source": "not_captured"
+      }
+    }
+  },
+  "files": {
+    "quality/format.exact-reply.jsonl": "a443591780e5e825eb940780d1cf28b85982cb272e338aa2c5633c2112986a2d",
+    "quality/general.gsm8k.jsonl": "e352bd40cc3ed8453a59badc57c0507e2352fc921eb86ab9700006cfc4782519",
+    "quality/general.ifeval.jsonl": "b55eb1c206668f02f33ce8df8cf07782f992a43fe701afd073c2bc34f311784d",
+    "quality/general.open-ended.jsonl": "ee8f2de2da7cf80823fc7ceac06be527e8df5f762ffc2eed48c8d3041f21dd41",
+    "quality/grounding.context-only.jsonl": "2c9e1dc47dc730fb0f9523519f9b37533971118e52c987bf0c6718e83ff24033",
+    "quality/longctx.needle.jsonl": "358bbc34f5ece40adf45c76b2398129aa41957a94ae49c4ef1f2f6e243dc2f1e",
+    "quality/structured.json.jsonl": "100974f3b8e2b6450e12e465102125148249e0b2d802708b52c1416a3587052d",
+    "speed.jsonl": "72b08761c949d2b6969798b7ed39dbd0c9c133029a914b157d7471c871008de1",
+    "fit.jsonl": "f644dd0623485bf3d85b6526893f70cd974632ebf3bec7eaedd0d74d18cabf67",
+    "samples.jsonl": "941b4db8b2e4767500aa2a5f512e4a85291f1a80eb2a3a79ded40e38112b6683"
+  },
+  "bundle_sha256": "2aaa8e77939f4447f2279f667942a82307ef4c55a9e51280c78ff6cd718829fe"
+}
