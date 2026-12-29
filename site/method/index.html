@@ -29,8 +29,8 @@ measured, the rules that turned it into verdicts, and the raw data. Anyone can r
 
 <h2>Tiers</h2>
 <p>A tier is a hardware envelope: a GPU memory size, or a unified-memory machine. Models are only
-compared with other models in the same tier. The tiers are 12&nbsp;GB, 24&nbsp;GB and 36&nbsp;GB
-unified, plus 48&nbsp;GB from late December 2026. A tier that has been tested has a current
+compared with other models in the same tier. The tiers are 12&nbsp;GB, 24&nbsp;GB, 36&nbsp;GB
+unified and, since the week of 2026-12-28, 48&nbsp;GB. A tier that has been tested has a current
 <em>pick</em> per quality track.</p>
 <p>The 48&nbsp;GB tier is four used RTX&nbsp;3060s in one box running tensor parallel, for models no
 single card we test can hold; it draws about 470&nbsp;W under load.</p>
@@ -48,6 +48,10 @@ cache settings. Each model thinks, or doesn&#x27;t, as its own chat template set
 engine; the bundle records the server&#x27;s setting as <code>model.thinking</code> (older bundles
 don&#x27;t state it). We run only pinned upstream engine releases; for llama.cpp, the build that a stable
 release points to.</p>
+<p><strong>Engine change, week of 2026-12-28:</strong> EXL3 models moved from ExLlamaV3 1.6.3 to 1.7.4,
+which Qwen4 needs. Qwen3.8 27B, with the same weights on the same card, decoded at 51.8 tokens/s that
+week, after 47.2 to 47.3 in the three weeks before. We put that down to the engine, not the model, so
+don&#x27;t compare EXL3 speeds across that date as if only the model had changed.</p>
 
 <h2>Rules v1</h2>
 <p>Each run is assessed separately for every track it has scores in.</p>
